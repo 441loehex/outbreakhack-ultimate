@@ -18,3 +18,7 @@ Branch main. Resolve the exact checkout with git rev-parse HEAD. Engine/game bas
 Run godot --headless --script tests/social.gd. Extend the fixture with actor-specific beliefs and add structured actions for following and trade. Verify host access before attempting any model retrieval. Keep the offline path available.
 
 Windows Actions 49676452871 failed during packaging. Log download returned HTTP 403. Run 49676740732 isolated the failure to NSIS. Use gh workflow run windows.yml --ref main after pushing packaging changes, then gh run list --limit 1. Only use tools/smoke.ps1 in a fresh disposable Windows profile.
+
+## Release checkpoint
+
+Published [v0.1.0-alpha.1](https://github.com/441loehex/outbreakhack-ultimate/releases/tag/v0.1.0-alpha.1) from 77ec92608a3859697154bede779c20395f637801. Remote tag verified. Windows run 49677392926 and staging run 49677643873 passed. Main subsequently added the pinned staging workflow at 1e98e5d and release evidence. Do not reuse the staging workflow for another release without changing the pinned build and draft. Keep this tag immutable. Windows installer smoke coverage is limited to the cases in TEST_REPORT. Continue from the social test above, preserving the alpha save and death marker.

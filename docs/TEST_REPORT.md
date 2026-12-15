@@ -27,3 +27,17 @@ Simulation step time in milliseconds, including decisions and movement, excludin
 Initial tests assumed one can per cache and replayed an active conversation as if still open after loading. Fixtures now check count deltas and end the conversation before replay. The social test initially placed a participant inside a wall and correctly rejected that trade. The input fixture initially suppressed input with capture mode. It now overrides persistence and drains audio before shutdown. The Linux release template refused --main-pack so the PCK was tested beside a matching executable.
 
 Final Linux rerun also checked 15-second trade offer expiry, topic change, explicit refusal to follow and rejection of an older living save restored over a dead snapshot. The death marker takes precedence. A new game only clears it after a successful snapshot replacement.
+
+## Windows build history
+
+- [49676452871](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49676452871) failed in package. Direct job log retrieval was blocked.
+- [49676740732](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49676740732) isolated the failure to NSIS. Changed paths and working directory.
+- [49676942651](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49676942651) built and launched but the uninstall check found the executable. Changed the uninstaller's directory argument to native Windows syntax.
+- [49677198164](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49677198164) passed at df333fb. The smoke script checks exit codes for silent install and headless launch twice, then removal of the executable. It does not exercise a GUI, verify a save on upgrade or check all uninstall residues.
+- [49677392926](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49677392926) passed on 77ec92608a3859697154bede779c20395f637801. Windows x64 prerequisites, tests/run.gd, export, package, install and launch twice, removal and artifact storage succeeded. CI warned about deprecated Node 20 actions running on Node 24.
+- [49677643873](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49677643873) validated the Windows packages before and after transfer. The local upload endpoint returned HTTP 403. The staging job used the pinned Windows artifact instead. Public release metadata matched the downloaded SHA256SUMS.txt. The locally cross-built files have different hashes and are not the published files.
+
+Published Windows SHA-256 values
+
+    1c9a175f45ac2955ec09398f133940cf95566e0557dc4cd4d1f3a97cbf993e0d  Portable.zip
+    c63aa295e86bca95304ec073e0277b460ff6f51cf7463d3ddef4a823354e766f  OutbreakSetup.exe
