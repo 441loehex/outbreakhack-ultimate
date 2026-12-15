@@ -1,0 +1,42 @@
+name: Stage verified alpha assets
+on: workflow_dispatch
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 77ec92608a3859697154bede779c20395f637801
+          persist-credentials: false
+      - name: Check release target and build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49677392926" | jq -e '.conclusion=="success" and .head_sha=="77ec92608a3859697154bede779c20395f637801"'
+          gh api "repos/$GITHUB_REPOSITORY/releases/484047721" | jq -e '.draft and .prerelease and .tag_name=="v0.1.0-alpha.1" and .target_commitish=="77ec92608a3859697154bede779c20395f637801"'
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          run-id: 49677392926
+          github-token: ${{ github.token }}
+          name: windows-alpha
+          path: dist
+      - name: Verify and stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cd dist
+          tr -d '\r' < SHA256SUMS.txt > checksums
+          sha256sum --check checksums
+          unzip -t Portable.zip
+          gh release upload v0.1.0-alpha.1 Portable.zip OutbreakSetup.exe SHA256SUMS.txt ../THIRD_PARTY_NOTICES.md ../evidence/*.png
+          mkdir confirm
+          gh release download v0.1.0-alpha.1 -D confirm
+          cd confirm
+          sha256sum --check ../checksums
