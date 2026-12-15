@@ -12,8 +12,30 @@ jobs:
           persist-credentials: false
       - run: choco install nsis --version=3.11 -y --no-progress --allow-downgrade
       - run: ./tools/bootstrap.ps1
-      - run: ./tools/package.ps1
-      - run: ./tools/smoke.ps1
+      - name: test
+        run: |
+          try { ./tools/test.ps1 2>&1 | Tee-Object -Variable output }
+          catch {
+            Write-Output "::error::$($_.Exception.Message)"
+            $output | Select-Object -Last 4 | ForEach-Object { Write-Output "::error::$_" }
+            throw
+          }
+      - name: package
+        run: |
+          try { ./tools/package.ps1 2>&1 | Tee-Object -Variable output }
+          catch {
+            Write-Output "::error::$($_.Exception.Message)"
+            $output | Select-Object -Last 4 | ForEach-Object { Write-Output "::error::$_" }
+            throw
+          }
+      - name: smoke
+        run: |
+          try { ./tools/smoke.ps1 2>&1 | Tee-Object -Variable output }
+          catch {
+            Write-Output "::error::$($_.Exception.Message)"
+            $output | Select-Object -Last 4 | ForEach-Object { Write-Output "::error::$_" }
+            throw
+          }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: windows-alpha
