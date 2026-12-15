@@ -3,3 +3,5 @@ dist/
 *.uid
 *.tmp
 *.gguf
+evidence/*.import
+.toolchain/

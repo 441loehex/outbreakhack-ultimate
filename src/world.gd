@@ -49,7 +49,7 @@ func spawn(pos:Vector2,z:bool):
 	var i = actors.size()
 	var n = roll(i,2)
 	var title = "You" if i==0 else ("Lost %d"%i if z else NAMES[i-1 if i<=32 else i%32]+" "+["Hall","Stone","Tran","Rivera","Lee","Price"][n%6])
-	var a = {id=i,title=title,pos=pos,prev=pos,z=z,hp=55 if z else 100,food=85,water=90,energy=100.0,bite=-1,bleed=0,trust=n%5,nerve=n%100,job=JOBS[roll(i,4)%6],bag=[] if z else ["Water","Beans","Gauze",GEAR[n%5]],gear="Pipe" if i==0 else "",cool=0,goal=pos,until=0,follow=false,mem=[],busy="",finish=0,face=1,hit=0,group=i%5}
+	var a = {id=i,title=title,pos=pos,prev=pos,z=z,hp=55 if z else 100,food=85,water=90,energy=100.0,bite=-1,bleed=0,trust=n%5,nerve=n%100,job=JOBS[roll(i,4)%6],bag=[] if z else ["Water","Beans","Gauze",GEAR[n%5]],gear="Pipe" if i==0 else "",cool=0,goal=pos,until=0,follow=false,mem=[],busy="",finish=0,face=1,hit=0,group=i%5,route=[],waypoint=pos,plan_at=0}
 	if i==0: a.bag=["Water","Beans","Gauze","Pipe","Cloth","Tape","Board","Nails"]
 	actors.append(a)
 	return a
@@ -273,14 +273,19 @@ func think(a):
 		if a.follow:
 			a.goal=p.pos if a.pos.distance_to(p.pos)>1.6 else a.pos
 			return
-		if a.water<55:
+		if a.water<55 and "Beans" in a.bag:
 			var friend=closest(a,false,2.4)
-			if friend!=null and friend!=p and friend.food<50 and a.water<55 and act(a,"trade","",friend): return
+			if friend!=null and friend!=p and friend.food<60 and act(a,"trade","",friend): return
 		var b=block(a.pos)
 		var l=lot(b)
 		if l.stash.size()>0 and a.bag.size()<capacity(a) and (a.food<60 or a.water<60 or a.bag.size()<6):
-			a.goal=Vector2(b*16)+Vector2(5.5,8.5)
+			a.goal=Vector2(b*16)+Vector2(6.5,8.5)
 			if a.pos.distance_to(a.goal)<1.9: act(a,"loot",l.stash[0])
+			return
+		if a.water<60 or a.food<60:
+			if a.until<=tick or block(a.goal)==b:
+				a.goal=Vector2(b*16)+Vector2(7.5,12.5)+Vector2([Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT,Vector2.UP][roll(a.id,tick)%4])*16
+				a.until=tick+240
 			return
 		if a.id==1 and tick<1000: a.goal=a.pos; return
 	if tick>=a.until:
@@ -328,11 +333,8 @@ func step(direction=Vector2.ZERO):
 		var stride=[1,4,10][tier]
 		if (tick+a.id)%stride!=0: continue
 		if (tick+a.id)%[5,12,20][tier]==0: think(a)
-		var dest=a.goal
-		if inside(a.pos)!=inside(dest) and not clear(a.pos,dest):
-			var b=block(a.pos if inside(a.pos) else dest)
-			dest=Vector2(b*16)+Vector2(7.5,11.5)
-		if a.pos.distance_to(dest)>0.15: move(a,(dest-a.pos).normalized(),STEP*stride)
+		var dest=navigate(a)
+		if a.pos.distance_to(dest)>0.12: move(a,(dest-a.pos).limit_length(),STEP*stride)
 	if focus>=0 and (actors[focus].z or actors[focus].hp<=0 or actors[focus].pos.distance_to(p.pos)>3 or closest(p,true,4)!=null):
 		focus=-1
 		offer=-1
@@ -369,7 +371,9 @@ func talk(text:String) -> String:
 func save(path:String) -> bool:
 	var f=FileAccess.open(path+".new",FileAccess.WRITE)
 	if not f: return false
-	var bytes=var_to_bytes([1,dead,key,tick,initial,serial,actors,lots,seen,events,sounds])
+	var payload=var_to_bytes([1,dead,key,tick,initial,serial,actors,lots,seen,events,sounds])
+	var bytes=digest(payload)+payload
+	if bytes.size()>16000000: return false
 	f.store_buffer(bytes)
 	f.close()
 	if FileAccess.get_file_as_bytes(path+".new")!=bytes: return false
@@ -378,7 +382,9 @@ func save(path:String) -> bool:
 func load_game(path:String) -> bool:
 	var f=FileAccess.open(path,FileAccess.READ)
 	if not f or f.get_length()>16000000: return false
-	var data=bytes_to_var(f.get_buffer(f.get_length()))
+	var bytes=f.get_buffer(f.get_length())
+	if bytes.size()<33 or digest(bytes.slice(32))!=bytes.slice(0,32): return false
+	var data=bytes_to_var(bytes.slice(32))
 	if not data is Array or data.size()!=11 or data[0]!=1 or data[1]: return false
 	if not data[6] is Array or data[6].is_empty() or data[6].size()>2000: return false
 	for i in data[6].size():
@@ -396,3 +402,42 @@ func load_game(path:String) -> bool:
 	sounds=data[10]
 	p=actors[0]
 	return true
+
+func digest(bytes:PackedByteArray):
+	var context=HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(bytes)
+	return context.finish()
+
+# Keep path searches local. Grid routes can include doors, but movement still
+# goes through the same door transaction and barricade checks as player input.
+func navigate(a) -> Vector2:
+	if a.pos.distance_squared_to(a.goal)<0.04: return a.pos
+	if a.pos.distance_squared_to(a.goal)<100 and clear(a.pos,a.goal):
+		a.route.clear()
+		return a.goal
+	if tick>=a.plan_at and (a.route.is_empty() or a.goal.distance_to(a.waypoint)>2):
+		a.plan_at=tick+40
+		a.waypoint=a.goal
+		a.route.clear()
+		var start_cell=Vector2i(a.pos.floor())
+		var goal=Vector2i(a.goal.floor())
+		var queue=[start_cell]
+		var parent={start_cell:start_cell}
+		var nearest=start_cell
+		for i in 200:
+			if i>=queue.size(): break
+			var cur=queue[i]
+			if cur.distance_squared_to(goal)<nearest.distance_squared_to(goal): nearest=cur
+			if cur==goal: break
+			for offset in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+				var next=cur+offset
+				if not parent.has(next) and tile(Vector2(next)) in [0,2]:
+					parent[next]=cur
+					queue.append(next)
+		while nearest!=start_cell:
+			a.route.append(Vector2(nearest)+Vector2.ONE*0.5)
+			nearest=parent[nearest]
+	while not a.route.is_empty() and a.pos.distance_to(a.route.back())<0.36:
+		a.route.pop_back()
+	return a.goal if a.route.is_empty() else a.route.back()
