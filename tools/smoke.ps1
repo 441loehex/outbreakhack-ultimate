@@ -4,11 +4,11 @@ function Invoke-Checked($exe, $options) {
     if (!$task.WaitForExit(60000)) { throw "Timeout $exe" }
     if ($task.ExitCode) { throw "$exe failed with $($task.ExitCode)" }
 }
-$folder = "$env:LOCALAPPDATA/Programs/OutbreakhackUltimate"
+$folder = Join-Path $env:LOCALAPPDATA "Programs\OutbreakhackUltimate"
 if (Test-Path $folder) { throw 'Use an isolated clean Windows runner' }
 1..2 | ForEach-Object {
     Invoke-Checked "$PSScriptRoot/../dist/OutbreakSetup.exe" '/S'
-    Invoke-Checked "$folder/Outbreak.exe" '--headless --quit-after 10'
+    Invoke-Checked "$folder\Outbreak.exe" '--headless --quit-after 10'
 }
-Invoke-Checked "$folder/Uninstall.exe" "/S _?=$folder"
-if (Test-Path "$folder/Outbreak.exe") { throw 'Uninstall failed' }
+Invoke-Checked "$folder\Uninstall.exe" "/S _?=$folder"
+if (Test-Path "$folder\Outbreak.exe") { throw 'Uninstall failed' }
