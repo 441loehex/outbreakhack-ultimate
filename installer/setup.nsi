@@ -1,7 +1,7 @@
 Unicode true
 RequestExecutionLevel user
 Name "OUTBREAKHACK ULTIMATE 0.1.0-alpha.1"
-OutFile "../dist/OutbreakSetup.exe"
+OutFile "..\dist\OutbreakSetup.exe"
 InstallDir "$LOCALAPPDATA\Programs\OutbreakhackUltimate"
 SetCompressor zlib
 !define AppKey "Software\Microsoft\Windows\CurrentVersion\Uninstall\OutbreakhackUltimate"
@@ -27,9 +27,9 @@ Section "Game (offline)" SEC_GAME
   SectionIn RO
   !insertmacro CheckRunning
   SetOutPath "$INSTDIR"
-  File "../dist/Outbreak.exe"
-  File "../dist/Outbreak.pck"
-  File "../THIRD_PARTY_NOTICES.md"
+  File "..\dist\Outbreak.exe"
+  File "..\dist\Outbreak.pck"
+  File "..\THIRD_PARTY_NOTICES.md"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\OUTBREAKHACK ULTIMATE.lnk" "$INSTDIR\Outbreak.exe"
   WriteRegStr HKCU "${AppKey}" "DisplayName" "OUTBREAKHACK ULTIMATE"

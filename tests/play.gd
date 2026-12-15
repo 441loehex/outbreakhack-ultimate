@@ -53,5 +53,6 @@ func play():
 	print("Playable input path: ", "FAILED" if failed else "passed")
 	await process_frame
 	await process_frame
+	await create_timer(0.35).timeout
 	game.free()
 	quit(1 if failed else 0)
