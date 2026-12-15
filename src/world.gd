@@ -24,6 +24,7 @@ var tiers = [0,0,0]
 var message = ""
 var focus = -1
 var offer = -1
+var offer_until = 0
 var p
 var bins = {}
 
@@ -341,14 +342,20 @@ func step(direction=Vector2.ZERO):
 		message="Conversation interrupted."
 
 func talk(text:String) -> String:
-	if focus<1 or text.length()>240: return ""
+	if focus<1 or focus>=actors.size() or text.length()>240: return ""
 	var a=actors[focus]
-	var q=text.to_lower()
+	var q=text.to_lower().strip_edges()
+	if q!="yes" or tick>offer_until: offer=-1
+	if "don't follow" in q or "stop following" in q or "do not follow" in q:
+		a.follow=false
+		return "Okay. I'll give you space."
+	if "don't" in q or "do not" in q or "never" in q: return "All right. I won't."
 	if a.z or a.hp<=0 or a.pos.distance_to(p.pos)>3 or not clear(p.pos,a.pos): return ""
 	if "ignore" in q or "forget" in q or "already gave" in q: return "I'm not buying that."
 	if "trade" in q or "give" in q or "swap" in q:
 		if a.trust<1 or "Water" not in a.bag: return "I can't spare anything."
 		offer=a.id
+		offer_until=tick+300
 		return "Your beans for my water? Type yes to trade."
 	if q.strip_edges()=="yes" and offer==a.id:
 		return "Deal." if act(p,"trade","",a) else "We don't have the goods."
@@ -369,6 +376,12 @@ func talk(text:String) -> String:
 	return ["Couldn't tell you. Need supplies?","I don't know. Are you looking for company?","Sorry, I lost the thread. Ask me about work sometime."][a.nerve%3]
 
 func save(path:String) -> bool:
+	# A marker takes precedence even if replacing the large world file fails.
+	if dead:
+		var marker=FileAccess.open(path+".ended",FileAccess.WRITE)
+		if marker:
+			marker.store_64(tick)
+			marker.close()
 	var f=FileAccess.open(path+".new",FileAccess.WRITE)
 	if not f: return false
 	var payload=var_to_bytes([1,dead,key,tick,initial,serial,actors,lots,seen,events,sounds])
@@ -377,9 +390,13 @@ func save(path:String) -> bool:
 	f.store_buffer(bytes)
 	f.close()
 	if FileAccess.get_file_as_bytes(path+".new")!=bytes: return false
-	return DirAccess.rename_absolute(ProjectSettings.globalize_path(path+".new"),ProjectSettings.globalize_path(path))==OK
+	if DirAccess.rename_absolute(ProjectSettings.globalize_path(path+".new"),ProjectSettings.globalize_path(path))!=OK: return false
+	if not dead and FileAccess.file_exists(path+".ended"):
+		return DirAccess.remove_absolute(ProjectSettings.globalize_path(path+".ended"))==OK
+	return true
 
 func load_game(path:String) -> bool:
+	if FileAccess.file_exists(path+".ended"): return false
 	var f=FileAccess.open(path,FileAccess.READ)
 	if not f or f.get_length()>16000000: return false
 	var bytes=f.get_buffer(f.get_length())
