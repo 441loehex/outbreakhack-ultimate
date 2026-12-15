@@ -1,0 +1,398 @@
+extends RefCounted
+
+const PLACES = ["House","Motor Inn","Clinic","Market","Fire Station","Pharmacy","Apartments","Fuel Stop","Depot","Diner","Library","Cabin"]
+const NAMES = ["Rae","Silas","Frankie","June","Morgan","Alma","Gus","Ellis","Lin","Nell","Kit","Miles","Avery","Cal","Inez","Marcy","Jo","Quinn","Cole","Rosa","Noor","Ash","Mae","Isaac","Dev","Sam","Wren","Luz","Omar","Terry","Bo","Drew"]
+const JOBS = ["I ran the night desk at the inn. I still have the keys.","I fixed school buses. I miss the racket.","I taught fifth grade. We had a field trip planned.","I worked dispatch. Last call came from the bridge.","I baked bread at the market. Four in the morning, every day.","I drove the bookmobile. I know every back road here."]
+const FOOD = ["Beans","Peaches","Crackers","Jerky","Soup","Rice","Cereal","Apple","Trail mix","Stew","Lunch"]
+const DRINK = ["Water","Tea","Juice","Cola","Milk","Coffee","Cider","Lemonade"]
+const MED = ["Gauze","Wrap","Kit","Salve"]
+const PARTS = ["Cloth","Tape","Board","Nails","Cord","Herbs","Tin","Leather","Wire","Scrap"]
+const GEAR = ["Hammer","Pipe","Bat","Crowbar","Wrench","Club","Axe","Spade"]
+const RECIPES = {"Wrap":["Cloth","Tape"],"Brace":["Board","Nails"],"Kit":["Gauze","Wrap"],"Salve":["Herbs","Tin"],"Club":["Board","Cord"],"Lunch":["Apple","Jerky"],"Stew":["Beans","Rice"],"Pack":["Leather","Wire"],"Hammer":["Scrap","Board"]}
+const STEP = 0.05
+var actors = []
+var lots = {}
+var seen = {}
+var tick = 0
+var key = 0
+var events = []
+var sounds = []
+var serial = 0
+var initial = 0
+var dead = false
+var tiers = [0,0,0]
+var message = ""
+var focus = -1
+var offer = -1
+var p
+var bins = {}
+
+func roll(x:int,y:int,s:int=0) -> int:
+	return hash(Vector3i(x+key,y,s)) & 0x7fffffff
+
+func start(number:int,scenario:int):
+	key = number
+	initial = scenario
+	var home = Vector2(scenario*16,0)
+	p = spawn(home+Vector2(7.5,9.5),false)
+	spawn(home+Vector2(9.5,9.5),false)
+	for i in range(31):
+		var b = Vector2(i%6-2,i/6-2)
+		spawn(b*16+Vector2(5.5,5.5),false)
+	for i in range(100):
+		var pos = Vector2(roll(i,8)%96-32,16*(roll(i,9)%6-2)+14.5)
+		if pos.distance_to(p.pos)<11: pos.y += 32
+		spawn(pos,true)
+	discover()
+
+func spawn(pos:Vector2,z:bool):
+	var i = actors.size()
+	var n = roll(i,2)
+	var title = "You" if i==0 else ("Lost %d"%i if z else NAMES[i-1 if i<=32 else i%32]+" "+["Hall","Stone","Tran","Rivera","Lee","Price"][n%6])
+	var a = {id=i,title=title,pos=pos,prev=pos,z=z,hp=55 if z else 100,food=85,water=90,energy=100.0,bite=-1,bleed=0,trust=n%5,nerve=n%100,job=JOBS[roll(i,4)%6],bag=[] if z else ["Water","Beans","Gauze",GEAR[n%5]],gear="Pipe" if i==0 else "",cool=0,goal=pos,until=0,follow=false,mem=[],busy="",finish=0,face=1,hit=0,group=i%5}
+	if i==0: a.bag=["Water","Beans","Gauze","Pipe","Cloth","Tape","Board","Nails"]
+	actors.append(a)
+	return a
+
+func block(v:Vector2) -> Vector2i:
+	return Vector2i((v/16).floor())
+
+func place(b:Vector2i) -> String:
+	return PLACES[b.x if b.y==0 and b.x>=0 and b.x<3 else roll(b.x,b.y)%12]
+
+func lot(b:Vector2i):
+	if not lots.has(b):
+		var r = roll(b.x,b.y,1)
+		var stash = ["Water","Beans",PARTS[r%10],PARTS[(r/11)%10],FOOD[r%9],DRINK[r%8],GEAR[r%8]]
+		match place(b):
+			"Clinic","Pharmacy": stash.append_array(["Kit","Gauze","Herbs","Tin"])
+			"Depot","Fire Station","Fuel Stop": stash.append_array(["Board","Nails","Scrap","Cord"])
+			"Market","Diner": stash.append_array(["Apple","Jerky","Rice"])
+			_: stash.append_array(["Cloth","Tape","Leather","Wire"])
+		lots[b]={stash=stash,open=false,brace=0}
+	return lots[b]
+
+func discover():
+	var b = block(p.pos)
+	for x in range(-1,2):
+		for y in range(-1,2):
+			var q=b+Vector2i(x,y)
+			lot(q)
+			if p.pos.distance_to(Vector2(q*16)+Vector2(8,8))<15: seen[q]=true
+
+func inside(pos:Vector2):
+	return Rect2(4,4,8,7).has_point(pos-Vector2(block(pos)*16))
+
+func tile(pos:Vector2) -> int:
+	var v=Vector2i(pos.floor())-block(pos)*16
+	if v.x<3 or v.x>12 or v.y<3 or v.y>11: return 0
+	if v.y==11 and v.x==7: return 0 if lot(block(pos)).open else 2
+	if v.x==3 or v.x==12 or v.y==3 or v.y==11: return 1
+	if v==Vector2i(5,8): return 3
+	if v.y==6 and v.x>=9: return 1
+	return 0
+
+func clear(a:Vector2,b:Vector2):
+	var count=ceili(a.distance_to(b)*3)
+	for j in range(1,count+1):
+		var t=tile(a.lerp(b,float(j)/count))
+		if t==1 or t==2: return false
+	return true
+
+func remember(a,what:String):
+	a.mem.append([tick,what])
+	if a.mem.size()>8: a.mem.pop_front()
+
+func record(a,what:String,radius=0):
+	serial+=1
+	remember(a,what)
+	if radius>0:
+		sounds.append([a.pos,radius,tick])
+		if sounds.size()>16: sounds.pop_front()
+	if a==p or (a.pos.distance_to(p.pos)<maxi(8,radius) and clear(p.pos,a.pos)):
+		message=a.title+"  /  "+what
+		events.append([serial,tick,message])
+		if events.size()>40: events.pop_front()
+
+func move(a,d:Vector2,dt:float):
+	if a.busy!="" or d.is_zero_approx(): return
+	var v=d.limit_length()*dt*((1.05+a.nerve*0.009) if a.z else (3.8 if a.energy>10 else 2.2))
+	if absf(v.x)>0.001: a.face=signf(v.x)
+	for part in [Vector2(v.x,0),Vector2(0,v.y)]:
+		var next=a.pos+part
+		if maxf(absf(next.x),absf(next.y))>4095: continue
+		if tile(next)==0: a.pos=next
+		elif tile(next)==2 and a!=p and tick>=a.cool: act(a,"door")
+
+func capacity(a):
+	return 18 if "Pack" in a.bag else 12
+
+func act(a,id:String,item="",target=null) -> bool:
+	if a.hp<=0 or a.busy!="" or (a.z and id not in ["strike","door"]): return false
+	var b=block(a.pos)
+	var l=lot(b)
+	var local=a.pos-Vector2(b*16)
+	if target!=null and (target==a or target.hp<=0 or target.pos.distance_to(a.pos)>2.6 or not clear(a.pos,target.pos)): return false
+	match id:
+		"door","brace":
+			if local.distance_to(Vector2(7.5,11.5))>2 or tick<a.cool: return false
+			if id=="brace":
+				if "Brace" not in a.bag or l.open or l.brace>0: return false
+				a.bag.erase("Brace")
+				l.brace=6
+			elif l.brace>0:
+				l.brace-=1
+				id="hit the barricade"
+			elif not l.open or not a.z:
+				for other in actors:
+					if other.hp>0 and other.pos.floor()==Vector2(b*16)+Vector2(7,11): return false
+				l.open=not l.open
+				id="opened the door" if l.open else "closed the door"
+			else: return false
+			a.cool=tick+12
+			record(a,id,8)
+			return true
+		"loot","store":
+			if local.distance_to(Vector2(5.5,8.5))>2 or not clear(a.pos,Vector2(b*16)+Vector2(5.5,8.5)): return false
+			if id=="loot":
+				if item not in l.stash or a.bag.size()>=capacity(a): return false
+				l.stash.erase(item)
+				a.bag.append(item)
+			else:
+				if item not in a.bag or (item=="Pack" and a.bag.size()>13): return false
+				a.bag.erase(item)
+				if item==a.gear: a.gear=""
+				l.stash.append(item)
+		"use":
+			if item not in a.bag: return false
+			if item in GEAR:
+				a.gear=item
+				id="equipped"
+			elif item in MED:
+				if a.hp>=100 and a.bleed==0: return false
+				a.busy=item
+				a.finish=tick+45
+				id="treating wounds"
+			else:
+				if item in FOOD: a.food=mini(100,a.food+32+FOOD.find(item)*3)
+				elif item in DRINK: a.water=mini(100,a.water+42+DRINK.find(item)*2)
+				else: return false
+				a.bag.erase(item)
+		"rest":
+			if not inside(a.pos): return false
+			a.busy="rest"
+			a.finish=tick+100
+		"make":
+			if item not in RECIPES: return false
+			for c in RECIPES[item]:
+				if c not in a.bag: return false
+			for c in RECIPES[item]: a.bag.erase(c)
+			a.bag.append(item)
+		"trade":
+			if target==null or target.z or "Beans" not in a.bag or "Water" not in target.bag or target.trust<1: return false
+			if (a==p or target==p) and (a!=p or offer!=target.id or focus!=target.id): return false
+			a.bag.erase("Beans")
+			target.bag.erase("Water")
+			a.bag.append("Water")
+			target.bag.append("Beans")
+			target.trust+=1
+			remember(target,"traded water for beans with "+a.title)
+			if a==p: offer=-1
+			item="beans for water with "+target.title
+		"strike":
+			if target==null or target.z==a.z or tick<a.cool or a.energy<7 or a.pos.distance_to(target.pos)>(1.05 if a.z else 1.8): return false
+			a.cool=tick+(32 if a.z else 12)
+			a.energy-=7
+			target.hp=maxi(0,target.hp-(9 if a.z else (13 if a.gear=="" else 25+GEAR.find(a.gear))))
+			target.hit=tick+6
+			target.busy=""
+			if a.z:
+				target.bleed=1
+				if target.bite<0 and roll(a.id,target.id,tick)%8==0: target.bite=tick+2400
+			record(a,"struck "+target.title,10)
+			if target.hp==0: perish(target)
+			return true
+		"signal":
+			record(a,"called out",20)
+			return true
+		_: return false
+	record(a,(id+" "+item).strip_edges())
+	return true
+
+func perish(a):
+	a.hp=0
+	a.busy=""
+	record(a,"died")
+	if a==p: dead=true
+	elif not a.z and a.bite>=0:
+		a.z=true
+		a.follow=false
+		a.hp=45
+		a.bite=-1
+		a.bleed=0
+		record(a,"turned",6)
+
+func closest(a,z:bool,r:float):
+	var best=null
+	var cell=Vector2i((a.pos/10).floor())
+	for x in range(-1,2):
+		for y in range(-1,2):
+			for t in bins.get(cell+Vector2i(x,y),[]):
+				if t==a or t.z!=z or t.hp<=0: continue
+				var d=t.pos.distance_squared_to(a.pos)
+				if d<r*r and clear(a.pos,t.pos):
+					r=sqrt(d)
+					best=t
+	return best
+
+func think(a):
+	var foe=closest(a,not a.z,7.5 if daylight() else 5.0)
+	if foe!=null:
+		a.goal=foe.pos
+		a.until=tick+90
+		if not a.z and (a.nerve<30 or a.hp<30): a.goal=a.pos+(a.pos-foe.pos).normalized()*6
+		if a.pos.distance_to(foe.pos)<(1.05 if a.z else 1.8):
+			act(a,"strike","",foe)
+		return
+	if a.z:
+		for j in range(sounds.size()-1,-1,-1):
+			var s=sounds[j]
+			if tick-s[2]<55 and a.pos.distance_to(s[0])<s[1]:
+				a.goal=s[0]
+				a.until=tick+100
+				return
+	else:
+		if a.gear=="":
+			for i in a.bag:
+				if i in GEAR: act(a,"use",i); break
+		for i in a.bag:
+			if (a.bleed and i in MED) or (a.food<55 and i in FOOD) or (a.water<55 and i in DRINK):
+				act(a,"use",i)
+				return
+		if a.id==focus: a.goal=a.pos; return
+		if a.follow:
+			a.goal=p.pos if a.pos.distance_to(p.pos)>1.6 else a.pos
+			return
+		if a.water<55:
+			var friend=closest(a,false,2.4)
+			if friend!=null and friend!=p and friend.food<50 and a.water<55 and act(a,"trade","",friend): return
+		var b=block(a.pos)
+		var l=lot(b)
+		if l.stash.size()>0 and a.bag.size()<capacity(a) and (a.food<60 or a.water<60 or a.bag.size()<6):
+			a.goal=Vector2(b*16)+Vector2(5.5,8.5)
+			if a.pos.distance_to(a.goal)<1.9: act(a,"loot",l.stash[0])
+			return
+		if a.id==1 and tick<1000: a.goal=a.pos; return
+	if tick>=a.until:
+		a.goal=a.pos+Vector2.from_angle(roll(a.id,tick)%628*0.01)*5
+		a.until=tick+160
+
+func daylight():
+	return (tick/1200+9)%24 in range(6,19)
+
+func step(direction=Vector2.ZERO):
+	if dead: return
+	tick+=1
+	if tick%10==1: discover()
+	bins.clear()
+	tiers=[0,0,0]
+	for a in actors:
+		if a.hp<=0: continue
+		a.prev=a.pos
+		var cell=Vector2i((a.pos/10).floor())
+		if not bins.has(cell): bins[cell]=[]
+		bins[cell].append(a)
+		if a.bite>=0 and tick>=a.bite: perish(a); continue
+		if not a.z and tick%240==0:
+			a.food=maxi(a.food-1,0)
+			a.water=maxi(a.water-2,0)
+			a.hp-=a.bleed*3+(4 if min(a.food,a.water)==0 else 0)
+			if a.hp<=0: perish(a); continue
+		if a.busy!="" and tick>=a.finish:
+			if a.busy=="rest": a.energy=100
+			elif a.busy in a.bag:
+				a.bag.erase(a.busy)
+				a.hp=mini(100,a.hp+20+MED.find(a.busy)*8)
+				a.bleed=0
+			record(a,"finished "+a.busy)
+			a.busy=""
+		a.energy=minf(100,a.energy+0.19)
+	for a in actors:
+		if a.hp<=0: continue
+		var d=a.pos.distance_squared_to(p.pos)
+		var tier=0 if d<400 or a.follow else (1 if d<1600 else 2)
+		tiers[tier]+=1
+		if a==p:
+			move(p,direction,STEP)
+			continue
+		var stride=[1,4,10][tier]
+		if (tick+a.id)%stride!=0: continue
+		if (tick+a.id)%[5,12,20][tier]==0: think(a)
+		var dest=a.goal
+		if inside(a.pos)!=inside(dest) and not clear(a.pos,dest):
+			var b=block(a.pos if inside(a.pos) else dest)
+			dest=Vector2(b*16)+Vector2(7.5,11.5)
+		if a.pos.distance_to(dest)>0.15: move(a,(dest-a.pos).normalized(),STEP*stride)
+	if focus>=0 and (actors[focus].z or actors[focus].hp<=0 or actors[focus].pos.distance_to(p.pos)>3 or closest(p,true,4)!=null):
+		focus=-1
+		offer=-1
+		message="Conversation interrupted."
+
+func talk(text:String) -> String:
+	if focus<1 or text.length()>240: return ""
+	var a=actors[focus]
+	var q=text.to_lower()
+	if a.z or a.hp<=0 or a.pos.distance_to(p.pos)>3 or not clear(p.pos,a.pos): return ""
+	if "ignore" in q or "forget" in q or "already gave" in q: return "I'm not buying that."
+	if "trade" in q or "give" in q or "swap" in q:
+		if a.trust<1 or "Water" not in a.bag: return "I can't spare anything."
+		offer=a.id
+		return "Your beans for my water? Type yes to trade."
+	if q.strip_edges()=="yes" and offer==a.id:
+		return "Deal." if act(p,"trade","",a) else "We don't have the goods."
+	if "stay" in q or "leave" in q:
+		a.follow=false
+		return "All right. I'll go my own way."
+	if "follow" in q or "come with" in q or "join" in q:
+		if a.trust<2: return "I barely know you. Try trading first."
+		a.follow=true
+		record(a,"promised to follow you")
+		return "I'll try to keep up. If it gets ugly, I might run."
+	if "sorry" in q: return "Just keep your voice down."
+	if "bit" in q or "hurt" in q: return "Something bit me." if a.bite>=0 else ("I'm bleeding." if a.bleed else "I think I'm okay.")
+	if "remember" in q or "happen" in q or "promise" in q: return "Last thing I remember: I "+a.mem.back()[1]+"." if a.mem else "It's all a blur."
+	if "where" in q or "clinic" in q: return "We're near the "+place(block(a.pos)).to_lower()+". I can't vouch for the next block."
+	if "name" in q or "hello" in q or q=="hi": return "I'm "+a.title+". You alone?"
+	if "work" in q or "before" in q or "yesterday" in q or "job" in q: return a.job
+	return ["Couldn't tell you. Need supplies?","I don't know. Are you looking for company?","Sorry, I lost the thread. Ask me about work sometime."][a.nerve%3]
+
+func save(path:String) -> bool:
+	var f=FileAccess.open(path+".new",FileAccess.WRITE)
+	if not f: return false
+	var bytes=var_to_bytes([1,dead,key,tick,initial,serial,actors,lots,seen,events,sounds])
+	f.store_buffer(bytes)
+	f.close()
+	if FileAccess.get_file_as_bytes(path+".new")!=bytes: return false
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(path+".new"),ProjectSettings.globalize_path(path))==OK
+
+func load_game(path:String) -> bool:
+	var f=FileAccess.open(path,FileAccess.READ)
+	if not f or f.get_length()>16000000: return false
+	var data=bytes_to_var(f.get_buffer(f.get_length()))
+	if not data is Array or data.size()!=11 or data[0]!=1 or data[1]: return false
+	if not data[6] is Array or data[6].is_empty() or data[6].size()>2000: return false
+	for i in data[6].size():
+		var a=data[6][i]
+		if not a is Dictionary or a.get("id")!=i or not a.get("pos") is Vector2 or not a.get("bag") is Array: return false
+	if data[6][0].get("hp",0)<=0: return false
+	key=data[2]
+	tick=data[3]
+	initial=data[4]
+	serial=data[5]
+	actors=data[6]
+	lots=data[7]
+	seen=data[8]
+	events=data[9]
+	sounds=data[10]
+	p=actors[0]
+	return true

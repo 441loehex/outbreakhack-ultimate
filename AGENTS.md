@@ -1,0 +1,1 @@
+Read docs/IMPLEMENTATION_SPEC.md and docs/STATUS.md. Keep all deliverables in US English. Preserve saves and death markers. Use original art, free offline dependencies and one authoritative simulation. Run tests/run.gd before packaging. Never publish stable while required gates remain open.
