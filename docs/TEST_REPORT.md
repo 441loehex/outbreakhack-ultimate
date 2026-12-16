@@ -41,3 +41,13 @@ Published Windows SHA-256 values
 
     1c9a175f45ac2955ec09398f133940cf95566e0557dc4cd4d1f3a97cbf993e0d  Portable.zip
     c63aa295e86bca95304ec073e0277b460ff6f51cf7463d3ddef4a823354e766f  OutbreakSetup.exe
+
+# Visual alpha 2 | December 16, 2026
+
+The [Windows x64 workflow](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49682488863) on e90760a imported the art, ran the headless suites, built the installer and portable archive and passed the isolated silent install, two headless launches with a reinstall, and executable removal. This is not a manual GUI playtest. A separate disposable Linux instance of the original 276d6bc checkout produced a live schema 1 seed 42 motor inn fixture after 35 steps. The visual branch loaded, saved, reloaded and ended the world, then rejected the ended save. No real player data was used.
+
+Run godot --headless --script tests/visual.gd after importing. The suite checks glyph presence and orientation, positive and negative projection round trips within 0.002 world units, seams, cache and door anchors, wall occlusion, texture library size, read-only rendering and brace collision. Headless checks alone cannot prove visibility. Use the same command without --headless to exercise drawing.
+
+## Frame measurement
+
+Use godot --audio-driver Dummy --script tests/frames.gd with no sleep or FPS cap. Three consecutive 60-second samples after warmup. Same driver and 1280 × 720 virtual display, EPYC 9V74, four-core CPU quota, Mesa 25.0.7 llvmpipe LLVM 19.1.7 software OpenGL. The 15-second loop changes between a conversation overlay, quiet room and crowded street with a rain phase. It includes a separately timed simulation step each frame, with 145 visible-world actor records and a separate 133-record simulation. The baseline uses the same harness against the archived 276d6bc code. Frame intervals are wall-clock process callbacks, not GPU timestamps. The 1% low is the reciprocal of the average duration of the slowest 1% of frames. Draw counts are point samples. Static engine memory is not process RSS or VRAM. Shared cloud activity was not controlled.

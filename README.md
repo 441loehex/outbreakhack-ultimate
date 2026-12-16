@@ -1,8 +1,10 @@
 # OUTBREAKHACK ULTIMATE
 
-An experimental single-player survival game set in Briar Falls, Ohio, in 2023. Windows x64 alpha 0.1.0-alpha.1. No subscription, account or network is required to play. Dialogue uses English rules only. No language model is included.
+An experimental single-player survival game set in Briar Falls, Ohio, in 2023. Windows x64 alpha 0.1.0-alpha.2. No subscription, account or network is required to play. Dialogue uses English rules only. No language model is included.
 
-![Briar Falls encounter](evidence/encounter.png)
+![Briar Falls encounter](evidence/visual/final/encounter.png)
+
+[Street](evidence/visual/final/street.png) · [Night](evidence/visual/final/night.png) · [Motion](evidence/visual/motion/walk.mp4) · [Rendering notes](docs/RENDERER.md)
 
 ## Start playing
 
@@ -10,11 +12,11 @@ Get the [prerelease assets](https://github.com/441loehex/outbreakhack-ultimate/r
 
 Press 1 for home, 2 for the motor inn or 3 for the clinic. Enter a number or leave the field blank for seed 2023. **Starting replaces the previous world. Death ends it.** Press C at the title to continue a living save.
 
-Move left a couple steps to the marked cache, press E, select supplies with the arrows and take them with Enter. Press Esc to return. Approach the nearby survivor and press T. Try “What was your job?”, “Trade?”, “Yes” or “Come with me.” Conversation runs in real time. Trust affects cooperation. Move down toward the amber door, open it with E and explore. Noise carries.
+Walk northwest toward the gold trunk, press E, select supplies with the arrows and take them with Enter. Press Esc to return. Approach the nearby survivor and press T. Try “What was your job?”, “Trade?”, “Yes” or “Come with me.” Conversation runs in real time. Trust affects cooperation. Move southwest toward the amber door, open it with E and explore. Noise carries.
 
 | Keys | Action |
 | --- | --- |
-| WASD, Shift, wheel | Move, walk slowly, zoom |
+| WASD, Shift, wheel | Move relative to the screen, walk slowly, zoom |
 | E or right click | Cache or door |
 | Space or click | Strike nearest infected |
 | I, arrows, Enter, X | Select, use or equip, store near cache |
@@ -22,7 +24,8 @@ Move left a couple steps to the marked cache, press E, select supplies with the 
 | T, Enter, Esc | Talk, send, leave |
 | F, R | Call out, rest indoors or cancel treatment |
 | M, J | Discovered locations, event journal |
-| H or Esc | Pause, help, detail and audio toggles |
+| H or Esc | Pause and help. V changes detail, L brightness, P marker and B sound |
+| F2, F11 | Hide HUD, toggle full screen |
 | F11, F5 | Full screen, save |
 | Q from pause | Save and quit |
 
