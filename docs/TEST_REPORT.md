@@ -70,3 +70,30 @@ The [staging workflow](https://github.com/441loehex/outbreakhack-ultimate/action
 | alpha2-extra | 0 | 22.633 | 29.98 | 45.15 | 19.4 | 78.0 |
 
 Alpha 2 sample 2 overlapped the capture process near the end. The additional isolated 60-second run used the same harness with its exit count reduced to one. All results are retained in [frames.json](../evidence/visual/frames.json). The slow frame target and 60 FPS goal are not met. Observed alpha 2 process RSS during the benchmark was around 182 MiB. No target GPU memory or battery readings were available.
+
+## Art alpha 3 · December 16, 2026
+
+Game and installer commit e7a2f56dc488f014f5ddac243935b3c05ef21bbe. [Windows 2025 runner](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49906619264) passed the tests and packaging, two silent installs with headless launches and one uninstall. The second install exercised same-version replacement. A real alpha 2 upgrade with player data remains untested.
+
+Linux Godot 4.7.2 ran godot --headless --script tests/NAME.gd for run, play, social, visual, plates, endurance and bench. All returned successfully. The [log](../evidence/fidelity/tests/linux.txt) includes 1,720 simulation checks, playable input, 32 social prompts, 3,184 visual checks, 76 exact RGBA comparisons, 672 wrist coordinates and a simulated three-hour run. The old atlas checks in visual are historical. The new plates suite reads the production textures.
+
+### Rendering
+
+Godot Compatibility on Xvfb at 100 DPI using Mesa 25.0.7 llvmpipe. Run godot --audio-driver Dummy -- --capture --motion at 1280×720 and repeat with --resolution 1366x768 and 1920x1080 before the argument separator, omitting --motion. Checked SHA-256 for all 129 + 29 + 29 frames on disk. [Selected native images and manifests](../evidence/fidelity) preserve the comparison. Captures contain fixtures and a scripted walk. Actual Windows high-DPI scaling, fullscreen behavior and the target Intel GPU remain unverified.
+
+| Requested window | Captured viewport | Minimum, default, close pixel multiples |
+|---|---|---|
+| 1280×720 | 1280×720 | 1, 1, 2 |
+| 1366×768 | 1365×768 | 1, 1, 2 |
+| 1920×1080 | 1920×1080 | 1, 2, 3 |
+
+The five phase fixtures advance the camera by 0.2 projected horizontal design pixels per frame. Relative to the first image, 6.53%, 7.65%, 26.44% and 26.56% of pixels changed. Separate layer anchors cross rounding boundaries at different times. Nearest sampling preserves individual strokes but does not eliminate single-pixel movement.
+
+The [one-run harness](../evidence/fidelity/profiles/once.gd) uses tests/frames.gd with one 60-second run after warmup. Invoke with godot --audio-driver Dummy --script evidence/fidelity/profiles/once.gd. These are isolated samples on cloud software graphics. They do not establish sustained laptop performance.
+
+| Version | Frames | p50 ms | p95 ms | p99 ms | Slowest 1% FPS | Last draw count | Engine peak bytes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Alpha 2 | 2408 | 24.26 | 30.92 | 43.06 | 18.64 | 78 | 38,832,484 |
+| Alpha 3 | 3034 | 19.03 | 26.23 | 34.06 | 25.32 | 72 | 41,990,010 |
+
+Engine memory excludes driver texture allocations. The larger native sheets increase texture storage. No claim of locked 60 FPS or user acceptance.

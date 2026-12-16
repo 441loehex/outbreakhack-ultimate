@@ -30,3 +30,14 @@ Published v0.1.0-alpha.2 at e90760a3e1f5dc44fa88fc9788dc3bab3f4fd3b6. Recovery b
 G0 and G1 are recorded in VISUAL_DIRECTION and RENDERER. G2 and G3 use the new glyph-only world presentation with the original simulation. G4 remains partial under the per-category rubric. G5 is verified for packaging and CI smoke, not the physical Windows laptop. See TEST_REPORT. Restore either portable build to a separate directory for rollback. Both read the same schema and ending marker. Starting a new world replaces the save.
 
 Next command after import is godot --script tests/visual.gd on a real graphics backend. Reproduce the door overlap with godot -- --capture --motion and inspect move012 through move024. Split the façade and porch by depth, attach gear to the animated wrist, and compare the same frames before changing simulation or expanding content. Physical Windows display, narrow-window scaling, battery and thermal measurements remain open.
+
+## Current checkpoint · Art alpha 3
+
+Published [v0.1.0-alpha.3](https://github.com/441loehex/outbreakhack-ultimate/releases/tag/v0.1.0-alpha.3) at e7a2f56dc488f014f5ddac243935b3c05ef21bbe. The release tag pins the tested game. Main adds evidence and release records. Earlier tags remain unchanged. The [staging workflow](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49907065142) verified the Windows artifacts, tested the archive and downloaded the staged files again for checksum verification.
+
+| Package | SHA-256 |
+|---|---|
+| OutbreakSetup.exe | C575AFCA96F770FA456A81E9AE8C165645940E177E16F3B37F3006567E1316EB |
+| Portable.zip | 72602A2DF3A8F62E5676C653CBF7C5B4AADBD965EEA5018D4A2F1A7CC9C137C9 |
+
+Start with [the art review](../evidence/fidelity/README.md), [renderer](RENDERER.md) and [test results](TEST_REPORT.md). Use the existing capture command with a disposable user directory. Reproduce the final rows of motion/detail.png and address far-hand overlap, crowded silhouettes and foreground popping in src/presenter.gd. Check plate alignment against the phase fixtures. Keep src/world.gd and the save format unchanged for presentation work. Test an actual previous-version update, high DPI and interactive gameplay on the target laptop before making hardware claims. Artistic acceptance remains with the player.
