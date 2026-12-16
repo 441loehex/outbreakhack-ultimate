@@ -45,3 +45,7 @@ Start with [the art review](../evidence/fidelity/README.md), [renderer](RENDERER
 ## NPC alpha 4 checkpoint
 
 Released [v0.1.0-alpha.4](https://github.com/441loehex/outbreakhack-ultimate/releases/tag/v0.1.0-alpha.4) from e6d4a9af25c80a87077853af98644b5b67a6bc82. [Windows tests and packaging](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49911261228) and [package checksum verification](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49911538174) passed. See TEST_REPORT and evidence/npc for the multi-turn keyboard and legacy save checks. Next test mixed intentions, recognition of paraphrases and prolonged patrol behavior in occupied rooms. Dialogue remains offline and rule-based.
+
+## Alpha 5 checkpoint
+
+Published v0.1.0-alpha.5 at 2bd96841a2efeaea0522763acdc4ed4019222481. Windows run 49915709401 passed the installed two-turn model test. Run 49916207782 verified the revised downloads. See DIALOGUE.md and TEST_REPORT.md. Next measure latency on the Intel laptop, test more varied memories and improve handling of mixed requests. Keep model output separate from simulation actions.
