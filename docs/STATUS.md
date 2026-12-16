@@ -41,3 +41,7 @@ Published [v0.1.0-alpha.3](https://github.com/441loehex/outbreakhack-ultimate/re
 | Portable.zip | 72602A2DF3A8F62E5676C653CBF7C5B4AADBD965EEA5018D4A2F1A7CC9C137C9 |
 
 Start with [the art review](../evidence/fidelity/README.md), [renderer](RENDERER.md) and [test results](TEST_REPORT.md). Use the existing capture command with a disposable user directory. Reproduce the final rows of motion/detail.png and address far-hand overlap, crowded silhouettes and foreground popping in src/presenter.gd. Check plate alignment against the phase fixtures. Keep src/world.gd and the save format unchanged for presentation work. Test an actual previous-version update, high DPI and interactive gameplay on the target laptop before making hardware claims. Artistic acceptance remains with the player.
+
+## NPC alpha 4 checkpoint
+
+Released [v0.1.0-alpha.4](https://github.com/441loehex/outbreakhack-ultimate/releases/tag/v0.1.0-alpha.4) from e6d4a9af25c80a87077853af98644b5b67a6bc82. [Windows tests and packaging](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49911261228) and [package checksum verification](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49911538174) passed. See TEST_REPORT and evidence/npc for the multi-turn keyboard and legacy save checks. Next test mixed intentions, recognition of paraphrases and prolonged patrol behavior in occupied rooms. Dialogue remains offline and rule-based.
