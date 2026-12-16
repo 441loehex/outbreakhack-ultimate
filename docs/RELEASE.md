@@ -1,11 +1,11 @@
-# OUTBREAKHACK ULTIMATE | Briar Falls visual alpha 2
+# Briar Falls · Art alpha 3
 
-Windows x64 playtest. New projected character surfaces, layered cutaway interiors, directional survivors, compact status and context panels, dusk, rain and night lighting. Gameplay still uses offline rules for conversations. No account, payment or runtime download.
+Windows x64, offline, unsigned. Download OutbreakSetup.exe for a per-user installation or extract Portable.zip into its own folder. Verify either against SHA256SUMS.txt. Close the game before updating. SmartScreen may warn about an unsigned application.
 
-Download OutbreakSetup.exe for per-user installation or extract Portable.zip into its own folder. Keep the PCK beside Outbreak.exe. Verify the SHA256SUMS.txt entries with Get-FileHash. The installer is unsigned and may trigger SmartScreen. Close the game before updating. Uninstall through Installed apps. User data is retained.
+This build replaces the live glyph atlas with original, native-size ink illustrations. It adds articulated figures and held items, separate porches and roofs, indoor lighting tied to the lamp, and cutaways around visible people. Use the wheel for whole-pixel zoom steps. The nearest available scale depends on the window size.
 
-Use C to continue an existing living world. Starting a new game replaces it. Choose 1, 2 or 3 and press Enter to confirm. WASD now follows the screen. E interacts, T talks, Space strikes, H opens help, F2 toggles the HUD, and F11 changes screen mode. Use V, L, P and B while paused for detail, brightness, marker and sound.
+Press C at the title to continue a living save. Starting a new world replaces it. Use WASD to walk, E to interact, T to talk, I for inventory and H for help. Dialogue still uses offline rules. The simulation, saves and death markers are unchanged. To roll back, close the game and use the alpha 2 portable package in a separate folder. Versions share the same user data.
 
-This remains an alpha. Shared layouts, approximate foreground sorting, abrupt roof transitions and simplified character gestures remain visible. Performance was measured with Linux software graphics. Interactive play on the target Intel laptop remains unverified. For rollback, close the game and use the alpha.1 portable package. Both versions use save schema 1 and share the same user data and death marker.
+Repeated floor plans, abrupt foreground cuts, simple gestures and occasional overlap remain. No physical Intel laptop or Windows desktop DPI test was available. This is a prerelease.
 
-[Windows verification](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49682488863) · [Package checksum verification](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49682958489) · [Gameplay frames and motion](https://github.com/441loehex/outbreakhack-ultimate/tree/main/evidence/visual)
+[Windows build and smoke test](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49906619264) · [Native frames and motion](https://github.com/441loehex/outbreakhack-ultimate/tree/main/evidence/fidelity)

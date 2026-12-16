@@ -1,17 +1,30 @@
-# Rendering alpha 2
+# Rendering alpha 3
 
-Godot 4.7.2 Compatibility. The runtime needs no font download or external renderer. The committed index images look nearly transparent in ordinary image viewers because alpha is a glyph address. Keep lossless import, unfiltered cell sampling and mipmaps off.
+[Artwork and gameplay evidence](../evidence/fidelity) · [Alpha 2 technical notes](RENDERER_ALPHA2.md)
 
-## Pipeline
+## Why the old frame looked soft
 
-Run python3 tools/visual/bake.py with NumPy, Pillow and DejaVu Sans Mono Bold installed at the path in that file. Run godot --headless --import afterward. The script constructs projected roof planes, rooms, branching trees, street surfaces, props and articulated actor poses. Each point maps to (52x − 40y, 26x + 34y − 50z). Runtime uses the same ground transform, a determinant of 2808 and the inverse for screen-relative movement. Doorway, cache, room and wall anchors follow the existing world units. The street is a grid. Visual variations do not change navigation.
+The 12×18 atlas was sampled linearly inside a fractional grid. At the old .96 zoom the environment had 5.76×8.64 output pixels per cell and characters had 3.84×5.76. Camera movement changed the sample phase. At balanced contrast the old fragment equation gave 0.7033 times the base for a blank stamp and 1.5244 for a full one before lighting. The lamp followed the viewport. Glyph IDs occupied the alpha channel.
 
-The font sheet has 16 columns of 12 × 18 texels. The bake sorts each material family by measured coverage. Six luminance samples produce a binary deviation vector matched to normalized glyph templates. High contrast selects oriented strokes. Material families take precedence in nearly filled, lower-contrast regions. Empty cells have address zero. Other cells store average lit RGB and glyph index plus one. The shader expands the map at six by nine design pixels per cell, four by six for figures, shading both negative space and ink. The UI bypasses this shader. No frame readback except explicit captures.
+## Drawing and printing
 
-The two bake modes compare a shape-first threshold and cached art-directed selection on the same detailed projected geometry. They share a runtime shader. No full 3D GPU experiment was run. See comparison/shape.png and comparison/round1.png under evidence/visual. The differences are modest near window trim and shelves. The material variant retained more recognizable grain. Short five-second uncapped probes gave p95 40.2 and 34.1 ms respectively, both 30 draw calls in the last sampled scene and about 37.6 MB Godot static allocation peak. Those probes are too short to establish a speed advantage. The optional --compare bake emits ignored alternate textures for inspection.
+Run the following from the root with Python, Pillow, NumPy and Godot 4.7.2.
 
-## Runtime boundaries
+```sh
+OPENBLAS_NUM_THREADS=1 python3 tools/visual/town.py
+python3 tools/visual/proofs.py
+godot --headless --import
+godot --headless --script tests/plates.gd
+godot --audio-driver Dummy -- --capture --motion
+```
 
-The presenter reads the world without invoking actions or creating lots. It culls a 5 × 5 neighborhood and layers by projected ground depth, with cut rooms and independent door and container state. Trees and parked cars are scenery. Deeper wall occlusion and furniture still use coarse layers. The small fixed texture library is shared across all lots. No per-character viewport, individual glyph nodes, remote service or filesystem work occurs while painting. Pose state is keyed by actor and reset with a new world. The wardrobe and eight-direction cycle use the original identity through infection and collapse. Figures use a general hand-tool silhouette for equipped gear. The 20 Hz simulation remains authoritative. Local settings use display.cfg separately from world data.
+Use a temporary profile for graphics runs. The last command requires a graphical display. It writes deterministic fixtures and a simulation-driven sequence to user://visual. It bypasses normal save loading and saving. The original bake.py supplies projection utilities. Running it directly regenerates historical alpha 2 assets.
 
-For capture use godot --audio-driver Dummy -- --capture --motion with a disposable user directory and a real graphics backend. Images and frames.json go to user://visual. The capture branch skips normal save loading and saving. It sets poses, position, clock, encounters and menus directly for comparison. The movement sequence calls the world step and action paths. Do not treat fixtures as unassisted play.
+- illustrate.py draws silhouettes, clothing, joint poses and details in local coordinates. town.py builds the block, room, roof, porch and prop layers. Plate pivots in presenter.gd are measured on the original drawing before the transparent border is trimmed. plates.gd restores that offset.
+- press.py uses a temporary material channel and a full cell of normalized luminance samples. Candidate glyphs compete on shape correlation and ink area within a material palette. Quiet cells keep the paper. Facet colors and a directional value gradient approximate surface relief. The ink shifts the paper value by a material-specific amount with warmer or cooler highlights. The final PNG holds real opacity including partial shadow coverage. Its import disables mipmaps and alpha-border repair.
+- World cells use 6×9 dots. Figure and hand equipment cells use 4×6. The character drawings are 2D articulated poses in 120×150 frames. Six sets each for survivors and infected include eight directions and fourteen poses. Feet anchor at (60,116). The visible equipment sprite follows a wrist socket and can rotate independently.
+- Godot draws nearest-filtered plates on integer physical pixel origins. The 1280×720 canvas uses canvas_items for text at output resolution. Camera interpolation and zoom are separate. The environment steps between whole pixel multiples while the HUD stays in place. The former atlas is kept for historical tests only.
+- Lighting combines the clock, weather and a falloff centered on the projected bedside lamp. Visible people retain extra reflected light at night. Cast and contact shadows are drawn into plates or under figures. The sun changes color without rotating the baked shadows. Rain and upper-branch movement use the presentation clock.
+- Visibility still comes from simulation line of sight. People sort by projected feet in a separate pass. Obstructing trees switch to low trunks and close foreground buildings to closed sections. This keeps silhouettes legible but can cause popping and imperfect depth near vehicles and furniture.
+
+The design follows the supplied account of Ansenjeo's public November 23, November 26 and December 5 statements about illustration conversion, material rules and simulated lighting. Direct access to the social posts and mirrors was blocked. Those statements are attributed guidance. No third-party game artwork or private rendering code was used. This implementation uses neither a live 3D character rig nor a mesh bake.

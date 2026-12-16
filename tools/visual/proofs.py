@@ -6,13 +6,13 @@ data=json.loads((folder/'catalog.json').read_text())
 font=ImageFont.truetype(FONT,14)
 def read(k): return Image.open(OUT/(k+'.png')).convert('RGBA')
 def sheet(name,items,cols):
-    width=max(i.width for k,i in items)+16
+    width=max(160,max(i.width for k,i in items)+16)
     height=max(i.height for k,i in items)+40
     base=Image.new('RGB',(width*cols,height*ceil(len(items)/cols)),'#19282f')
     draw=ImageDraw.Draw(base)
     for n,(label,im) in enumerate(items):
         x,y=(n%cols)*width,(n//cols)*height
-        draw.text((x+8,y+5),label+'   /   1x',fill='#f9cd86',font=font)
+        draw.text((x+8,y+5),label+'  ·  1x',fill='#f9cd86',font=font)
         base.paste(im,(x+(width-im.width)//2,y+26),im)
     base.save(folder/(name+'.png'))
 for name,types,num in [('plants',['tree','root'],3),('vehicles',['car'],3),('hardware',['kit'],8),('objects',['door','crate','shadow'],3),('rooms',['room','section'],2),('roads',['lot'],1)]:
