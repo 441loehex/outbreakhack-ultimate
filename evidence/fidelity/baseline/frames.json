@@ -1,0 +1,2282 @@
+[
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "encounter",
+    "page": "play",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "7a673e34f10149b7d5858e9c7cddffde06f5770292d8dad65c00864fa1c4a61c",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "street",
+    "page": "play",
+    "position": [
+      9.80000019073486,
+      15.3999996185303
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "bf034541107f8ef0fbc530dcc5d32f63593f08e68d1ff274d9a2f741c3c255b4",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.72
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "interior",
+    "page": "play",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "d17c351eaa29edb06eea043b57ddc979f0dc134e7845af752e3cb531ea708f49",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 15600,
+    "zoom": 1.38
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "clinic",
+    "page": "play",
+    "position": [
+      39.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "8a8fb5744339de74979b4eb006c29bcd7a253f27b6ebed64ab00ef98c271c88f",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "dusk",
+    "page": "play",
+    "position": [
+      7.5,
+      15.6999998092651
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "73b11c11fb766c175f82630d5629673353903947f3c095563493a03aa59fa604",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 10800,
+    "zoom": 0.89
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "rain",
+    "page": "play",
+    "position": [
+      7.5,
+      15.6999998092651
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "cf271958db79ce1b8cf228cb744bde53cfad0741198a368496b67e4cc3a73001",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1880,
+    "zoom": 0.89
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "night",
+    "page": "play",
+    "position": [
+      7.5,
+      15.6999998092651
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "df354eddc17f68fa5506a6763e3d4443e86958ab311fafba649786b0414cdeae",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 15600,
+    "zoom": 0.89
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "open",
+    "page": "play",
+    "position": [
+      7.5,
+      12.7600002288818
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "75344258708d75240061e2aad5777217738dffdbe62693aec76176f69edfc401",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "brace",
+    "page": "play",
+    "position": [
+      7.5,
+      12.7600002288818
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "5d578de54736dc1f9be628823d12b47c572b2bd7066e545f81dde4864cdcf1ed",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "talk",
+    "page": "talk",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "2309a247f5f6586c9ff98b5fb4f86a5e7caa97a9c3a34cdd3c6c11d311833cfb",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "bag",
+    "page": "bag",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "b55bd6d89761f7eb14cbb447d4a5c6c19a010dbb77d342d622c7bfa935570cd0",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "map",
+    "page": "map",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "115db98842bbb4cddae76b0abd4f1cb24abd31cca2ac170fb3a4a8fff07d5044",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "title",
+    "page": "title",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "529ce7577051ad7096261d0d740428c19bfc7db59be618c04e16fee481a77d43",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "close",
+    "page": "play",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "d45a1805df66fb56b6b9c81d0b63cda3d4b683da8497801b34d77ec4f37ea5ec",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 1.38
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "combat",
+    "page": "play",
+    "position": [
+      7.5,
+      15.6999998092651
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "9c87f5094d58761aff84b00c948c9ad2542f33ce5b2a6f25432d1c404b6d597c",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.89
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "death",
+    "page": "play",
+    "position": [
+      7.5,
+      15.6999998092651
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "b2c4cfd8168b9c6ba7561fc622c625c109c9bb14e6d66063a7bc5f13018976f1",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.89
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "directions",
+    "page": "play",
+    "position": [
+      8.0,
+      15.1999998092651
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "a31bda2e0a4e4ff34ac01a12cca696828dfb314b395fed97f8ad057a8332947e",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.89
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "identities",
+    "page": "play",
+    "position": [
+      8.0,
+      15.1999998092651
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "dab27310c2f8f73ebb20e52b439b496f69fab7702ff95c7228be2d08aca34693",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.89
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "pause",
+    "page": "pause",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "fd890add87728ed2b9092efbe348807fef78138518ae0eeec2acfbd3e94e2321",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "unmarked",
+    "page": "play",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "5ec309162c1ca8c355503706646f26e14961b18214b668a52f885ed0bda32218",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 0,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move000",
+    "page": "play",
+    "position": [
+      7.5,
+      9.6899995803833
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "c9d555dec03e19449b3c4b2daef9ca47a464161d95abc3e93b82fc68deb1b778",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1801,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move002",
+    "page": "play",
+    "position": [
+      7.5,
+      10.0699987411499
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "17947c4ca214a5a722858a04e9ec8cee44b543ca91335719a05713fd7ad1169b",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1803,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move004",
+    "page": "play",
+    "position": [
+      7.5,
+      10.4499979019165
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "e4bfeda259baa900ea09a66d9f27283a3aa7dd81d04a1745e340eff3b23359de",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1805,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move006",
+    "page": "play",
+    "position": [
+      7.5,
+      10.8299970626831
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "bc953f34e50466649b66ccc111b74062fcbb5c09fe0241822f65f2ae9c4f639d",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1807,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move008",
+    "page": "play",
+    "position": [
+      7.5,
+      11.2099962234497
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "d3b377250dd0fc348d84da48317abac37fa2731fd580f3fbca6c319e95cec244",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1809,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move010",
+    "page": "play",
+    "position": [
+      7.5,
+      11.5899953842163
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "2b2688c8b8add0589878ee560a30651e7b0095fc0b0f218e23deeb5e93b5b532",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1811,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move012",
+    "page": "play",
+    "position": [
+      7.5,
+      11.9699945449829
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "fa180772bca726637e17505ec8a0eb9cfdc776767c0d520d6bcec3588ddbe764",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1813,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move014",
+    "page": "play",
+    "position": [
+      7.5,
+      12.3499937057495
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "8f0daff1d75bad7033186689f6a843b316d49f1ee9b393237cc14559650c7c8e",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1815,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move016",
+    "page": "play",
+    "position": [
+      7.5,
+      12.7299928665161
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "a22e298701c7906fa9c966674ef2a5361f6fa8e8a2a82e6b91b58bde3fc44872",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1817,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move018",
+    "page": "play",
+    "position": [
+      7.5,
+      13.1099920272827
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "93739a3a58b715e91dcb58607994bbe774e8dd40b18ddb0499734b6f39aea3f2",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1819,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move020",
+    "page": "play",
+    "position": [
+      7.5,
+      13.4899911880493
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "983c7c279303238eba586fe42c19999e81ca5b2407ba6d46c0b76cc2427a877d",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1821,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move022",
+    "page": "play",
+    "position": [
+      7.5,
+      13.8699903488159
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "db730f072ec196d2f7d512a6e1bce32af7b7795bd7e559ec6e653fbd1c553a52",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1823,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move024",
+    "page": "play",
+    "position": [
+      7.5,
+      14.2499895095825
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "ce646abead7cbb78972a9a982c13fcb482a9ccb91f2431840989f949137c725d",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1825,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move026",
+    "page": "play",
+    "position": [
+      7.5,
+      14.6299886703491
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "06f689d9ee70dde5902162b2fe9e9681bfbeb3520984595e4c808af3c4ff4e93",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1827,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move028",
+    "page": "play",
+    "position": [
+      7.69000005722046,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "08aef5732f94c18933d254f7ffb078f2dd14e485fc230cba73c84f273a05162d",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1829,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move030",
+    "page": "play",
+    "position": [
+      8.06999969482422,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "023f97a907a972f9fd0c3cb08810bb92e1026de9a6542f85abed29e2247befef",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1831,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move032",
+    "page": "play",
+    "position": [
+      8.44999885559082,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "3fc16a838217f99da32061618f3187901c4f03c8dccac0fd33c085c4171aba8a",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1833,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move034",
+    "page": "play",
+    "position": [
+      8.82999801635742,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "0f3f32159dffd76d8b56ceb8956f02d6ad56e2cc164047a4716bc8702223a0f8",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1835,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move036",
+    "page": "play",
+    "position": [
+      9.20999717712402,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "dedc1f334b1b4b8a19919888d580225d11305f628b81d0967cc2f5b413b60998",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1837,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move038",
+    "page": "play",
+    "position": [
+      9.58999633789062,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "b3be57d73b35ee584efef39babf48ff006e3c8d1f74632cfdc189c593eb6a2ea",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1839,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move040",
+    "page": "play",
+    "position": [
+      9.96999549865723,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "2416b6f83882fbd73e6e4859f5878fc9488c902335f7689c57ceaeabb8115137",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1841,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move042",
+    "page": "play",
+    "position": [
+      10.3499946594238,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "151c3a323371c2b2ee983062813322e8fc48d545a3f690bfb95922e180a9a422",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1843,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move044",
+    "page": "play",
+    "position": [
+      10.7299938201904,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "f5dfecfc06f53f8cfc5a4ba43bcf037211bedefe5a0dc990a83fd05576463982",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1845,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move046",
+    "page": "play",
+    "position": [
+      11.109992980957,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "5d6c48b8bc02d5a3fb9b466bfbe851ed47bb3629d07c5ec02ecbfed7bb6f12a3",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1847,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move048",
+    "page": "play",
+    "position": [
+      11.4899921417236,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "48239e41827d20681f7a6ad1fe14a667eac53aa3cf9897f38e404812b5ea2c87",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1849,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move050",
+    "page": "play",
+    "position": [
+      11.8699913024902,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "057da282a4579de1a4ef2f8f1d2cc6db336217e77f984a311b881cde8c726875",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1851,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move052",
+    "page": "play",
+    "position": [
+      12.2499904632568,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "2c4636d48b9fe0b6f76b1f397880954468e91179ee254ce7333958c853a9d107",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1853,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move054",
+    "page": "play",
+    "position": [
+      12.6299896240234,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "53a65832feef19d05badc2b23bd5c5b65123825bd66ae518635e411937a35eec",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1855,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move056",
+    "page": "play",
+    "position": [
+      13.00998878479,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "3e8a249a72042d36da2f51a67d03a2e723581aace85451c0a6e6bf31be2d71b3",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1857,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move058",
+    "page": "play",
+    "position": [
+      13.3899879455566,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "bc10938a8296d9ff46bd378614dbb0829a0e845aa418a262197f1574d7f1f35a",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1859,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move060",
+    "page": "play",
+    "position": [
+      13.7699871063232,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "851b6fbd2c335edb7404e7768593161413c8d66c4a2caa533b653ce1a6d52488",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1861,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move062",
+    "page": "play",
+    "position": [
+      14.1499862670898,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "db29d86b717aaa9889d1a53d0fabf6f3f470b75a79642a72d249ee92f5f84404",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1863,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move064",
+    "page": "play",
+    "position": [
+      14.5299854278564,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "5a01f3e4a65eb49c798394c42de31732b658407b1c2e3eca071118cbd9f9f8c1",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1865,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move066",
+    "page": "play",
+    "position": [
+      14.909984588623,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "545b87da9779cacd9d50410b713c26593e431f6dd0cae58fa047699ea7cdd403",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1867,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move068",
+    "page": "play",
+    "position": [
+      15.0144844055176,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "30886c246809d50f32b4e74833e856cd05cf9904b02541ebb910b61559f29d23",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1869,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move070",
+    "page": "play",
+    "position": [
+      14.84348487854,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "6e9026a279e549013f976bac5c168774a5b2a25f1a652932a56adec006ab44ea",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1871,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move072",
+    "page": "play",
+    "position": [
+      14.6724853515625,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "de0c8020bd98a15d18042c420a3197bf02318ae6c0e95601823132d276acfae3",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1873,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move074",
+    "page": "play",
+    "position": [
+      14.501485824585,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "3ed82ba96259beb30f97a75718c895fa7acb3aaab5bec77d2c7b7b81b9cc5ef5",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1875,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move076",
+    "page": "play",
+    "position": [
+      14.3304862976074,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "a59862668d3259fdce5666144cf81683c1c59fa9a50474d23ec5feffd304725c",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1877,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move078",
+    "page": "play",
+    "position": [
+      14.1594867706299,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "30e9fbfa14b237311aa44c86e06eaf92b3b8bc06082a7cdedf3883c35c3a7eca",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1879,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move080",
+    "page": "play",
+    "position": [
+      13.9884872436523,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "91a05f57fe2761beb1a70152fac4eb0699d2ac5a39bb37c1f52be2caf2ac417e",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1881,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move082",
+    "page": "play",
+    "position": [
+      13.8174877166748,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "f182f5b99ed622d62593b68ae73250fed1ff52bcd84d7f681fb81701cd6f57d4",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1883,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move084",
+    "page": "play",
+    "position": [
+      13.6464881896973,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "003de28d9f132ba02058f60b153d00e008cf3c8e20d961af36bfc500128add36",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1885,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move086",
+    "page": "play",
+    "position": [
+      13.4754886627197,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "3448442d82a32ddb7728629166d4a990a0a3182a8ec504be5beba11a46699ce2",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1887,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move088",
+    "page": "play",
+    "position": [
+      13.3044891357422,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "68fb7cc74ca20aca91256d8562723cd3932c99068e5feaa311eb012af2904fe3",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1889,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move090",
+    "page": "play",
+    "position": [
+      13.1334896087646,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "cc8b48575f958b3789abedd7973fbd8fe743e7fcfba65f6c3fe3f6701e4fda68",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1891,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move092",
+    "page": "play",
+    "position": [
+      12.9624900817871,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "e41008df745c1163838cbecf1a6724742d56a2f25955510ac23d221dc4f8a7ba",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1893,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move094",
+    "page": "play",
+    "position": [
+      12.7914905548096,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "3d8704518111e0be1c8401ea8d3066038bda7fec808c55c348c3afff0cab121f",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1895,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move096",
+    "page": "play",
+    "position": [
+      12.620491027832,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "90f1d08981f161c693d5056392447c095da36d1119c859d128cbed5d36f1b4c4",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1897,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move098",
+    "page": "play",
+    "position": [
+      12.4494915008545,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "3571e3e397dd3b04ef5bd9794f5f9b827bfb01ec5c2d4473575a04d28043b25c",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1899,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move100",
+    "page": "play",
+    "position": [
+      12.278491973877,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "11f292b6d212b541254203654d4067af775ed1d5f941aa6e3d05701102ef2392",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1901,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move102",
+    "page": "play",
+    "position": [
+      12.1074924468994,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "c03fdaf2563ddb323c6c4ad9c7b3ac591e58b978d926f271892b0063c51ba597",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1903,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move104",
+    "page": "play",
+    "position": [
+      11.9364929199219,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "a8f640c45354aacb8ffe2e014d3f1a6d54ef29a604583a2f2b9ca8a5259fb80c",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1905,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move106",
+    "page": "play",
+    "position": [
+      11.7654933929443,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "e433a918becddd308484e3ffc40d872ff7f0a78a084492a167478a61ed0a679a",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1907,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move108",
+    "page": "play",
+    "position": [
+      11.5944938659668,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "d692458317c37e270be18e8e11d81eda811ebda7c5f3224068ee86f7b1aa3291",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1909,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move110",
+    "page": "play",
+    "position": [
+      11.4234943389893,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "4f90d33ab251b55c870a07d7ace79a07f82ff412f67cfd0651e86d270b82fb1b",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1911,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move112",
+    "page": "play",
+    "position": [
+      11.2524948120117,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "fbdc44018a3c3e5ad55c0e162317c37086fa73d82ef277e8fa2013c46abd2c30",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1913,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move114",
+    "page": "play",
+    "position": [
+      11.0814952850342,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "2f407fe3da317ac2232fc198178f61525395823a18388b93a585af916e67b448",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1915,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move116",
+    "page": "play",
+    "position": [
+      10.9104957580566,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "aa4fe19d5279e6a9a8a161da25d3542be4dfe0bff446bc123fcfb9db740138ba",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1917,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move118",
+    "page": "play",
+    "position": [
+      10.7394962310791,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "cb81df14bd8f255fe6e14c2fb0f508a4ec97204a2d450618adc2fa0da29bcf82",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1919,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move120",
+    "page": "play",
+    "position": [
+      10.5684967041016,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "5f1795548b57b14bdaba7a3f84701a6bd1432aac1889df60503d915edbf8cbc5",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1921,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move122",
+    "page": "play",
+    "position": [
+      10.397497177124,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "bb87d32e196b122615b8261027dc65c2f358c1cc0ec50cf229fdf69234c969e6",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1923,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move124",
+    "page": "play",
+    "position": [
+      10.2264976501465,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "b17406350ca25f60fe0fccd6e7d62e966cd0c1d48452c954dcfbdd12b2e1f04f",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1925,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move126",
+    "page": "play",
+    "position": [
+      10.0554981231689,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "586c9f7f005b1833a879b87b1f508095932fbe5a3bf378e29ce898ce4b45ed9f",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1927,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move128",
+    "page": "play",
+    "position": [
+      9.88449859619141,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "570299552d671427bedd1a3103e5fc90c3740994d97a422c439955743d83601a",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1929,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move130",
+    "page": "play",
+    "position": [
+      9.71349906921387,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "f80a7f9594a03567110dd6a9f54196f9715743db1967c7039f6061ebaf26fa81",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1931,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move132",
+    "page": "play",
+    "position": [
+      9.54249954223633,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "f94b58ca879ee07272b30936454ff2ebfe409e1e24ec47f94bd011240e499299",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1933,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move134",
+    "page": "play",
+    "position": [
+      9.37150001525879,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "add35bdeef532406f24866517b1c67e291d0899e56e7c36dbd25f42706088ec5",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1935,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move136",
+    "page": "play",
+    "position": [
+      9.20050048828125,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "987c37ccee01d194d26cd53fb7aab968a8efe3e58b1cb1096d148aeb5c4cc2b5",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1937,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move138",
+    "page": "play",
+    "position": [
+      9.02950096130371,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "cf089422efda6086236063e5b73aeac81e4784f2162974843e8fdb02f68fed38",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1939,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move140",
+    "page": "play",
+    "position": [
+      8.85850143432617,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "03f8ef2c4c1fac545e7f8c5c9dae6f568b62d52ac5f65e0d3be965332edead2b",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1941,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move142",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "5acfaa687ed15780469b1bc643dc68607a037f3131e33c0e755a87c236ef8ed3",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1943,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move144",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "8fb6396fbeb0fe0083c662d00ed9aac21812cabc14116c294841496577d16554",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1945,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move146",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "88c85537f0e0ee06a492844d551af46f6ffe7ac60ce01c126c38a67ef97a96b0",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1947,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move148",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "6cac67c90b9f485ee941ed5fb7fe9d3a01124d2daad04e022fc3df0943a0004e",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1949,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move150",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "0e967d56d3f9ee90f2819bfe5b63be5ac17026f09bc60cb9205c3367c258446d",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1951,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move152",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "ff815687eff65367a211d229983b2ed8f62be228884387653f5748db48ad42e5",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1953,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move154",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "c5dd423ebc402077892bccc685fa46db02d81d3313a78e1025855b8e3178fd0b",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1955,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move156",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "442cc99dd37c9d048fc054ab45816a837a53213bafbc357d2540e67420105d89",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1957,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move158",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "08b61b114172dd4ba50e58a360c9db359e2ad08f7547e4dd80b72445d90097f3",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1959,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move160",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "3bf03556218ea37a840e2e624cc286954f323e0706ac0b4643b1edb705536276",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1961,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move162",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "5c29ce30068dbbdb6cd1ca43c75d2bc416c14c493f35f996fd585fd7cb277830",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1963,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move164",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "3e20f8f9964c73361b2262b5109c380997b037c19021d9610d2af73c35fd5175",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1965,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move166",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "849762f6075ea6bec191453e7ba361d4609ff96af4d1f9ec48777c990123c8f5",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1967,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move168",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "19acd6a05d8127252e280b8b9d72f76c3ea0242d01a1dc0f5dc1c1527f0d6ecd",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1969,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move170",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "d5b319782d18e6899b59aa55fb1f3e984a9cdfc5afc4f09d2ad8454a6f0a17f0",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1971,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move172",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "36b840af4b59afe846aa46d33384798e2c5dc63d26c53ede4e0dc23477244dd0",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1973,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move174",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "8ea3b92b039c3f29c9e18915ccf08585dd29c38104f5b7d678d98d5115573228",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1975,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move176",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "8840791634ac011e5b66476708aec50f09c4f009e577213fa987e4bfe0eb4137",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1977,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move178",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "6f266dfc9bd0a98cac62279d4415290632536b3c80318d102bf7b8e51155c698",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1979,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move180",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "576c5fdc36294d6e3e59ff9823950c2d769594bf7958c42886500221bdd95bd8",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1981,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move182",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "5a0835c069119cc4bf00efcbac96fff51835c5897d74fbcfb0ea636accd4f792",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1983,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move184",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "9fd05b2d334b682515086cdd670ed5d2313575b4f140478c65f52ac70e235983",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1985,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move186",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "bcebe1bbc9147a3986cbe616b9834cb6f9b33c51d6ca64f16ce959fd7f4a3d34",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1987,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move188",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "3634a71f936d7d0cae52a202695c97cfa509fdbde14883257c5464070b53008d",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1989,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move190",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "d98a4dc821b248f222bf653790a684cd92b528badfb920f3e9811a8a214804f5",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1991,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move192",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "e6278753aedab748590d7f94b045c4d3ed7b2f36441ce2de3fb41cc79246bc19",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1993,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move194",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "d2ed93f6a7121bb3a4fcb34589aaea7fa2d4e14177283fa0652a590d9371097a",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1995,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move196",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "878973fc03a7ca8f37981b0be737522a0ae6fdfce11af25089bf89393ab5238f",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1997,
+    "zoom": 0.96
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "move198",
+    "page": "play",
+    "position": [
+      8.7730016708374,
+      14.8199882507324
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "939330b16cf746851d5deba73d52fc73afb564f4e24179955eb59d16e224f7fc",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 1999,
+    "zoom": 0.96
+  }
+]

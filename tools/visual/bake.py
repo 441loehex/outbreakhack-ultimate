@@ -7,7 +7,7 @@ from math import sin, cos, pi, sqrt
 import sys
 ROOT=Path(__file__).resolve().parents[2]
 OUT=ROOT/'assets/visual'
-FONT='/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'
+FONT=str(ROOT/'tools/visual/source/DejaVuSansMono-Bold.ttf')
 letters=' '+''.join(chr(i) for i in range(33,127))
 font=ImageFont.truetype(FONT,17)
 atlas=Image.new('L',(16*12,6*18))
