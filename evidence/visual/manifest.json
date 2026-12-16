@@ -2638,5 +2638,27 @@
     "commit": "e90760a3e1f5dc44fa88fc9788dc3bab3f4fd3b6",
     "fixture": true,
     "command": "godot --audio-driver Dummy -- --capture --motion"
+  },
+  {
+    "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "engine": "4.7.2-stable (official)",
+    "frame": "encounter-1080",
+    "page": "play",
+    "position": [
+      7.5,
+      9.5
+    ],
+    "quality": 1,
+    "seed": 2023,
+    "sha256": "8aba1cac8d51d62bbe6502b4210155825cf2ccf1d0462d18d1eaadc931b6bde2",
+    "size": [
+      1920,
+      1080
+    ],
+    "tick": 0,
+    "zoom": 0.96,
+    "commit": "e90760a3e1f5dc44fa88fc9788dc3bab3f4fd3b6",
+    "fixture": true,
+    "command": "godot --resolution 1920x1080 --audio-driver Dummy -- --capture"
   }
 ]

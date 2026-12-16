@@ -51,3 +51,22 @@ Run godot --headless --script tests/visual.gd after importing. The suite checks 
 ## Frame measurement
 
 Use godot --audio-driver Dummy --script tests/frames.gd with no sleep or FPS cap. Three consecutive 60-second samples after warmup. Same driver and 1280 × 720 virtual display, EPYC 9V74, four-core CPU quota, Mesa 25.0.7 llvmpipe LLVM 19.1.7 software OpenGL. The 15-second loop changes between a conversation overlay, quiet room and crowded street with a rain phase. It includes a separately timed simulation step each frame, with 145 visible-world actor records and a separate 133-record simulation. The baseline uses the same harness against the archived 276d6bc code. Frame intervals are wall-clock process callbacks, not GPU timestamps. The 1% low is the reciprocal of the average duration of the slowest 1% of frames. Draw counts are point samples. Static engine memory is not process RSS or VRAM. Shared cloud activity was not controlled.
+
+Final validation passed 1,720 simulation assertions, the scripted input path, 32 offline rule prompts with limited invariants, the 180-minute endurance scenario and 3,184 visual assertions both headlessly and with the OpenGL display. Most visual assertions sample projection round trips. The stress script (tests/bench.gd) measured p95 step time of 1.534, 3.422 and 10.426 ms at 32/100, 50/200 and 100/500 respectively. These do not measure graphics. A 1920 × 1080 capture was inspected in addition to the 1280 × 720 set. The 100 movement frames were captured by the engine and encoded at 10 fps. No interactive 1080p frame-rate claim is made.
+
+The [staging workflow](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49682958489) checked both binaries before upload and after downloading them. GitHub public asset digests matched the downloaded SHA256SUMS.txt.
+
+    58be894b95c85a28a64057d5a8b620f651af5511b6bf1034b70f1c09f8b46f34  OutbreakSetup.exe
+    44cf5a1b395a3dcdcadc29c6f833b4d93ab1835f5ae74ecc25d04989d079a2c7  Portable.zip
+
+| Build | Sample | p50 ms | p95 ms | p99 ms | 1% low FPS | Draw calls |
+|---|---:|---:|---:|---:|---:|---:|
+| baseline | 0 | 28.797 | 35.646 | 44.767 | 19.7 | 650.0 |
+| baseline | 1 | 28.904 | 37.24 | 45.798 | 17.5 | 650.0 |
+| baseline | 2 | 28.497 | 37.948 | 49.542 | 16.2 | 650.0 |
+| alpha2 | 0 | 22.145 | 29.509 | 40.457 | 20.8 | 78.0 |
+| alpha2 | 1 | 21.092 | 29.24 | 41.023 | 20.2 | 78.0 |
+| alpha2 | 2 | 24.162 | 42.392 | 57.163 | 14.9 | 78.0 |
+| alpha2-extra | 0 | 22.633 | 29.98 | 45.15 | 19.4 | 78.0 |
+
+Alpha 2 sample 2 overlapped the capture process near the end. The additional isolated 60-second run used the same harness with its exit count reduced to one. All results are retained in [frames.json](../evidence/visual/frames.json). The slow frame target and 60 FPS goal are not met. Observed alpha 2 process RSS during the benchmark was around 182 MiB. No target GPU memory or battery readings were available.

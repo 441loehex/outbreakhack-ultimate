@@ -20,3 +20,20 @@ The player should be able to read a street by roof pitches and shadows, a room b
 1. [First pass](../evidence/visual/comparison/round1.png). Foreground leaves crossed the torso, the rear counter ran offscreen and high-contrast bright timber drowned faces. Lowered camera anchor, made actor-specific edge masks, reduced the ink gain, increased density variation, and adjusted canopies.
 2. [Second pass](../evidence/visual/comparison/round2.png). The front of the room was truncated by a 936-pixel bake. Traffic and roof detail looked too similar at street scale. The full-width interface swallowed both edges. Increased building canvas height to 1080, articulated individual shingles and branch clusters, moved the foreground tree, and replaced the persistent strips with corner panels and contextual hints.
 3. During the walk, a tree popped out of view near the player. The presenter now computes an opacity ramp for trees and cars against visible figures. The animation still uses discrete poses, with a hard room cut at the threshold.
+
+## Visual sign-off | partial
+
+These are subjective scores. Each category targets 4 of 5.
+
+| Area | Score | Frame and finding |
+| --- | ---: | --- |
+| A. Glyph construction | 4 | encounter and close show recognizable material strokes at normal scale. Timber remains busy. |
+| B. Shape and depth | 4 | street shows a shingled gable, recessed windows, cars, broken crowns and curbs. The shared block plan repeats. |
+| C. Palette and light | 4 | night, dusk and interior distinguish near warm light from cool roads. Shadows are baked. |
+| D. Human motion | 3 | directions and motion show gait and leaning figures. Hand props are generic, poses are stepped, and overlapping actors can merge. |
+| E. Readability | 4 | encounter, clinic and street show the major forms and interaction anchors. Small gear is harder to read at distance. |
+| F. State fidelity | 3 | open and brace reflect simulation state. Door overlays and depth sorting near the porch are approximate. Decorative props can be walked through. |
+| G. Interface | 4 | encounter, talk, pause and bag keep controls readable. Some panels still use fixed virtual coordinates. |
+| H. Stability | 3 | motion and the benchmark show lower typical frame times but roof switching is abrupt, fine strokes can shimmer and slow frames exceed budget. |
+
+No direct match to the unavailable reference footage is claimed. Next priorities are hand attachment across directions, depth-sliced porch and walls, and temporal sampling on the target GPU.

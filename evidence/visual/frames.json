@@ -1,0 +1,93 @@
+[
+  {
+    "build": "baseline",
+    "draws": 650.0,
+    "engine_bytes": 37688999,
+    "frames": 2037,
+    "low_fps": 19.6771449024951,
+    "p50_us": 28797,
+    "p95_us": 35646,
+    "p99_us": 44767,
+    "run": 0,
+    "seconds": 60,
+    "step95_us": 1567
+  },
+  {
+    "build": "baseline",
+    "draws": 650.0,
+    "engine_bytes": 37688999,
+    "frames": 2012,
+    "low_fps": 17.4503102415871,
+    "p50_us": 28904,
+    "p95_us": 37240,
+    "p99_us": 45798,
+    "run": 1,
+    "seconds": 60,
+    "step95_us": 1635
+  },
+  {
+    "build": "baseline",
+    "draws": 650.0,
+    "engine_bytes": 37702537,
+    "frames": 2021,
+    "low_fps": 16.1604097664282,
+    "p50_us": 28497,
+    "p95_us": 37948,
+    "p99_us": 49542,
+    "run": 2,
+    "seconds": 60,
+    "step95_us": 1549
+  },
+  {
+    "build": "alpha2",
+    "draws": 78.0,
+    "engine_bytes": 38838686,
+    "frames": 2633,
+    "low_fps": 20.8316455842698,
+    "p50_us": 22145,
+    "p95_us": 29509,
+    "p99_us": 40457,
+    "run": 0,
+    "seconds": 60,
+    "step95_us": 1551
+  },
+  {
+    "build": "alpha2",
+    "draws": 78.0,
+    "engine_bytes": 38838686,
+    "frames": 2718,
+    "low_fps": 20.2352784735662,
+    "p50_us": 21092,
+    "p95_us": 29240,
+    "p99_us": 41023,
+    "run": 1,
+    "seconds": 60,
+    "step95_us": 1510
+  },
+  {
+    "build": "alpha2",
+    "draws": 78.0,
+    "engine_bytes": 38838686,
+    "frames": 2276,
+    "low_fps": 14.888629812345,
+    "p50_us": 24162,
+    "p95_us": 42392,
+    "p99_us": 57163,
+    "run": 2,
+    "seconds": 60,
+    "step95_us": 1725
+  },
+  {
+    "build": "alpha2-extra",
+    "draws": 78.0,
+    "engine_bytes": 38832401,
+    "frames": 2580,
+    "low_fps": 19.4035932469525,
+    "p50_us": 22633,
+    "p95_us": 29980,
+    "p99_us": 45150,
+    "run": 0,
+    "seconds": 60,
+    "step95_us": 1653
+  }
+]

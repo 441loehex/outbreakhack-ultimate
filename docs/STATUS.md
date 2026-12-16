@@ -22,3 +22,11 @@ Windows Actions 49676452871 failed during packaging. Log download returned HTTP 
 ## Release checkpoint
 
 Published [v0.1.0-alpha.1](https://github.com/441loehex/outbreakhack-ultimate/releases/tag/v0.1.0-alpha.1) from 77ec92608a3859697154bede779c20395f637801. Remote tag verified. Windows run 49677392926 and staging run 49677643873 passed. Main subsequently added the pinned staging workflow at 1e98e5d and release evidence. Do not reuse the staging workflow for another release without changing the pinned build and draft. Keep this tag immutable. Windows installer smoke coverage is limited to the cases in TEST_REPORT. Continue from the social test above, preserving the alpha save and death marker.
+
+## Visual alpha 2 | current checkpoint superseding earlier visual rows
+
+Published v0.1.0-alpha.2 at e90760a3e1f5dc44fa88fc9788dc3bab3f4fd3b6. Recovery branch visual-alpha2 at d228a4a includes screenshot evidence. Main carries the verification report. The alpha.1 tag still points to 77ec926. Windows build 49682488863 and staging run 49682958489 passed. The one-release workflow is pinned to those alpha.2 inputs. Never reuse a previous release draft or replace either tag.
+
+G0 and G1 are recorded in VISUAL_DIRECTION and RENDERER. G2 and G3 use the new glyph-only world presentation with the original simulation. G4 remains partial under the per-category rubric. G5 is verified for packaging and CI smoke, not the physical Windows laptop. See TEST_REPORT. Restore either portable build to a separate directory for rollback. Both read the same schema and ending marker. Starting a new world replaces the save.
+
+Next command after import is godot --script tests/visual.gd on a real graphics backend. Reproduce the door overlap with godot -- --capture --motion and inspect move012 through move024. Split the façade and porch by depth, attach gear to the animated wrist, and compare the same frames before changing simulation or expanding content. Physical Windows display, narrow-window scaling, battery and thermal measurements remain open.
