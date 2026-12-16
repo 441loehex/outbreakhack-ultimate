@@ -205,6 +205,9 @@ func finish_turn(a,line):
 
 func receive_line(line):
 	if page!="talk" or w.focus!=pending_actor or pending_actor<1: return
+	if brain.asks_for_name(last_question):
+		line=brain.grounded_name(w.actors[pending_actor],line)
+		fallback="I can't place the name. Remind me?"
 	source="Local AI" if line!="" else "Offline rules"
 	finish_turn(w.actors[pending_actor],line if line!="" else fallback)
 	pending_actor=-1
@@ -219,7 +222,7 @@ func dialogue_test():
 		submit(prompt)
 		while pending_actor>=0: await get_tree().process_frame
 		print("Dialogue test ",source," ",reply)
-		if source!="Local AI" or reply.is_empty() or ("name" in prompt and not "milo" in reply.to_lower()):
+		if source!="Local AI" or reply.is_empty() or ("name" in prompt and reply.to_lower()!="milo."):
 			get_tree().quit(1)
 			return
 	get_tree().quit()

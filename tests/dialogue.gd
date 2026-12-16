@@ -19,6 +19,10 @@ func _initialize():
 	a.chat=[["My dog is Milo","How old is he?"]]
 	check("Milo" in str(brain.messages(w,a,"Who?")))
 	check(not "Milo" in str(brain.messages(w,w.actors[2],"Who?")))
+	check(brain.asks_for_name("Do you remember what I called my cat?"))
+	check(brain.grounded_name(a,"Milo")=="Milo.")
+	check(brain.grounded_name(a,"Sam")=="")
+	check(brain.grounded_name(a,"My dog was Milo.")=="")
 	check(brain.decode("{}")=="")
 	check(brain.decode(JSON.stringify({"choices":[{"message":{"content":"Hello"}}]}))=="Hello")
 	w.talk("Could you please wait here?",true)
