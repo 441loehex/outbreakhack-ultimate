@@ -84,19 +84,21 @@ func discover():
 func inside(pos:Vector2):
 	return Rect2(4,4,8,7).has_point(pos-Vector2(block(pos)*16))
 
-func tile(pos:Vector2) -> int:
+func tile(pos:Vector2,read_only=false) -> int:
 	var v=Vector2i(pos.floor())-block(pos)*16
 	if v.x<3 or v.x>12 or v.y<3 or v.y>11: return 0
-	if v.y==11 and v.x==7: return 0 if lot(block(pos)).open else 2
+	if v.y==11 and v.x==7:
+		if read_only and not lots.has(block(pos)): return 2
+		return 0 if lot(block(pos)).open else 2
 	if v.x==3 or v.x==12 or v.y==3 or v.y==11: return 1
 	if v==Vector2i(5,8): return 3
 	if v.y==6 and v.x>=9: return 1
 	return 0
 
-func clear(a:Vector2,b:Vector2):
+func clear(a:Vector2,b:Vector2,read_only=false):
 	var count=ceili(a.distance_to(b)*3)
 	for j in range(1,count+1):
-		var t=tile(a.lerp(b,float(j)/count))
+		var t=tile(a.lerp(b,float(j)/count),read_only)
 		if t==1 or t==2: return false
 	return true
 

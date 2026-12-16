@@ -36,6 +36,7 @@ func _process(_dt):
 	g.reply="I used to work the night shift."
 	g.w.p.pos=Vector2(7.5,9.5) if phase<5 else Vector2(7.5+sin(t)*3,14)
 	g.w.p.prev=g.w.p.pos
+	if g.has_method("landscape") and "presenter" in g: g.landscape()
 	g.queue_redraw()
 	if sim.dead or sim.tick>1200:
 		sim=preload("res://src/world.gd").new()

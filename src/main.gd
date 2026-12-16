@@ -16,6 +16,8 @@ var capture=false
 var speaker=AudioStreamPlayer.new()
 
 func _ready():
+	add_child(presenter)
+	preferences(false)
 	Engine.max_fps=60
 	add_child(field)
 	add_child(speaker)
@@ -25,7 +27,7 @@ func _ready():
 	field.hide()
 	field.text_submitted.connect(submit)
 	w=World.new()
-	can_resume=w.load_game(SAVE)
+	can_resume=not ("--capture" in OS.get_cmdline_user_args()) and w.load_game(SAVE)
 	if not can_resume:
 		w=World.new()
 		w.start(2023,0)
@@ -38,18 +40,81 @@ func _ready():
 		captures()
 
 func captures():
-	for scene in ["encounter","street","interior"]:
-		if scene=="street":
-			w.p.pos=Vector2(7.5,14.5)
-			w.p.prev=w.p.pos
-		if scene=="interior":
-			w.p.pos=Vector2(7.5,9.5)
-			w.p.prev=w.p.pos
-			w.tick=15600
-		queue_redraw()
-		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png("res://evidence/"+scene+".png")
+	var root="user://visual"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(root))
+	var manifest=[]
+	var scenes=["encounter","street","interior","clinic","dusk","rain","night","open","brace","talk","bag","map","title","close","combat","death","directions","identities","pause","unmarked"]
+	for scene in scenes:
+		w=World.new()
+		w.start(2023,2 if scene=="clinic" else 0)
+		page="play"
+		field.hide()
+		hud=scene!="unmarked"
+		zoom=.96
+		if scene in ["street","dusk","rain","night","combat","death","directions","identities"]:
+			w.p.pos=Vector2(7.5,15.7)
+			zoom=.72 if scene=="street" else .89
+		if scene in ["directions","identities"]:
+			hud=false
+			w.p.pos=Vector2(8,15.2)
+			for i in 8:
+				var a=w.actors[i+1]
+				a.pos=Vector2(2.4+i*1.52,13.43)
+				a.prev=a.pos-Vector2.from_angle(PI*i/4)*.1
+				if scene=="identities":
+					a.z=i%3!=0
+					if i%3==2: a.hp=0
+		if scene=="rain": w.tick=1880
+		if scene=="dusk": w.tick=10800
+		if scene in ["night","interior"]: w.tick=15600
+		if scene in ["close","interior"]: zoom=1.38
+		if scene in ["open","brace"]:
+			w.p.pos=Vector2(7.5,12.76)
+			if scene=="open": w.act(w.p,"door")
+			else:
+				w.act(w.p,"make","Brace")
+				w.act(w.p,"brace")
+		if scene in ["night","combat","death"]:
+			var infected=w.spawn(w.p.pos+Vector2(1.35,-.3),true)
+			if scene=="combat": w.act(w.p,"strike","",infected)
+			if scene=="death": w.perish(infected)
+		if scene in ["bag","map","title","pause"]: page=scene
+		if scene=="talk":
+			w.focus=1
+			page="talk"
+			reply=w.talk("What was your job?")
+			field.placeholder_text="Enter to send    /    Esc to leave"
+			field.show()
+		w.p.prev=w.p.pos
+		await snap(root,scene,manifest)
+	if "--motion" in OS.get_cmdline_user_args():
+		w=World.new()
+		w.start(2023,0)
+		w.tick=1800
+		w.act(w.p,"door")
+		page="play"
+		hud=false
+		for i in 200:
+			var dir=Vector2.DOWN if i<28 else (Vector2.RIGHT if i<68 else (Vector2.LEFT*.45 if i<142 else Vector2.ZERO))
+			if i==6: w.act(w.p,"door")
+			if i==145: w.spawn(w.p.pos+Vector2.RIGHT*.9,true)
+			if i==150: strike()
+			w.step(dir)
+			if i%2==0: await snap(root,"move%03d"%i,manifest)
+	var f=FileAccess.open(root+"/frames.json",FileAccess.WRITE)
+	f.store_string(JSON.stringify(manifest,"  "))
+	f.close()
 	get_tree().quit()
+
+func snap(root,scene,manifest):
+	landscape()
+	queue_redraw()
+	await RenderingServer.frame_post_draw
+	var img=get_viewport().get_texture().get_image()
+	var path=root+"/"+scene+".png"
+	if img.save_png(path)!=OK: push_error("Could not save "+scene)
+	manifest.append({"frame":scene,"sha256":FileAccess.get_sha256(path),"tick":w.tick,"position":[w.p.pos.x,w.p.pos.y],"zoom":zoom,"page":page,"size":[img.get_width(),img.get_height()],"quality":quality,"seed":w.key,"engine":Engine.get_version_info().string,"device":RenderingServer.get_video_adapter_name()})
+
 
 func beep(hz):
 	if not sound: return
@@ -77,6 +142,7 @@ func _notification(what):
 
 func _process(dt):
 	if capture: return
+	zoom=lerpf(zoom,desired_zoom,1.-exp(-dt*13))
 	if page in ["play","talk"]:
 		acc+=minf(dt,0.2)
 		while acc>=World.STEP:
@@ -84,6 +150,7 @@ func _process(dt):
 			var dir=Vector2.ZERO
 			if page=="play":
 				dir=Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
+				dir=presenter.inverse(dir).normalized()
 				if Input.is_key_pressed(KEY_SHIFT): dir*=0.45
 			var before=w.serial
 			w.step(dir)
@@ -98,6 +165,7 @@ func _process(dt):
 			if w.tick%600==0: persist()
 			if page=="talk" and w.focus<0: close_panel()
 		alpha=acc/World.STEP
+	landscape()
 	queue_redraw()
 
 func close_panel():
@@ -112,7 +180,7 @@ func submit(s):
 		w=World.new()
 		w.start(int(s) if s.is_valid_int() else 2023,selection)
 		close_panel()
-		w.message="Briar Falls  /  Find the cache by the bed. Press E to search."
+		w.message="Walk toward the gold trunk. E to search. H for controls."
 		persist()
 	elif page=="talk":
 		reply=w.talk(s)
@@ -137,8 +205,8 @@ func _input(e):
 		match e.button_index:
 			MOUSE_BUTTON_RIGHT: interact()
 			MOUSE_BUTTON_LEFT: strike()
-			MOUSE_BUTTON_WHEEL_UP: zoom=minf(1.6,zoom+0.1)
-			MOUSE_BUTTON_WHEEL_DOWN: zoom=maxf(0.7,zoom-0.1)
+			MOUSE_BUTTON_WHEEL_UP: desired_zoom=minf(1.65,desired_zoom+.1)
+			MOUSE_BUTTON_WHEEL_DOWN: desired_zoom=maxf(.68,desired_zoom-.1)
 		return
 	if not e is InputEventKey or not e.pressed or e.echo: return
 	var k=e.keycode
@@ -151,6 +219,7 @@ func _input(e):
 			if page=="seed": page="title"
 			else: close_panel()
 		return
+	if k==KEY_F2 and page=="play": hud=not hud
 	if k==KEY_F5 and page!="title": persist()
 	if page=="dead":
 		if k==KEY_ENTER and error=="": page="title"
@@ -172,8 +241,14 @@ func _input(e):
 		return
 	if page=="pause":
 		if k==KEY_Q and persist(): get_tree().quit()
-		if k==KEY_V: dense=not dense
+		if k==KEY_V: quality=(quality+1)%3
+		if k==KEY_L: brightness=.85 if brightness>=1.29 else brightness+.15
+		if k==KEY_P: marker=not marker
 		if k==KEY_B: sound=not sound
+		if k in [KEY_L,KEY_V,KEY_P,KEY_B]: preferences(true)
+		return
+	if page=="journal":
+		if k in [KEY_UP,KEY_DOWN]: journal_offset=clampi(journal_offset+(1 if k==KEY_UP else -1),0,maxi(0,w.events.size()-13))
 		return
 	if page!="play":
 		var items=rows()
@@ -191,7 +266,7 @@ func _input(e):
 		KEY_I: page="bag"
 		KEY_C: page="craft"
 		KEY_M: page="map"
-		KEY_J: page="journal"
+		KEY_J: page="journal"; journal_offset=0
 		KEY_H: page="pause"
 		KEY_B:
 			if not w.act(w.p,"brace"): w.message="Bring a brace to a closed door."
@@ -218,7 +293,7 @@ func strike():
 
 func _draw():
 	if not w: return
-	landscape()
+	pass
 	if page in ["title","seed","dead"]:
 		box(0,0,1280,720,"08141bc9")
 		box(50,84,7,112,GOLD)
@@ -236,30 +311,25 @@ func _draw():
 			label(80,680,"OFFLINE   /   Rule-based dialogue      •      Q   Quit",WHITE,15)
 	else:
 		var a=w.p
-		box(18,16,1244,59,"0d1a21ee")
-		label(36,52,"%02d:%02d   /   %s"%[(w.tick/1200+9)%24,w.tick/20%60,w.place(w.block(a.pos)).to_upper()],GOLD,19)
-		label(353,51,"HEALTH   %d       FOOD   %d       WATER   %d       STAMINA   %d       /   %s"%[a.hp,a.food,a.water,a.energy,a.gear],WHITE,17)
-		label(40,105,("BITTEN   " if a.bite>=0 else "")+("BLEEDING   " if a.bleed else "")+a.busy.to_upper(),RED,22)
-		box(18,631,1244,74,"0d1a21ee")
-		label(37,659,w.message if w.message else "Stay close to cover. Noise draws the dead.",GOLD,17)
-		label(37,688,"WASD   Move     E   Door / Cache     T   Talk     SPACE   Strike     I   Bag     C   Craft     M   Map     J   Journal     H   Help",WHITE,16)
+		if hud and page in ["play","talk"]: hud_view(page)
 		if page=="talk":
-			box(43,482,1150,177,INK)
+			panel(43,482,1150,177)
 			label(69,517,w.actors[w.focus].title+"    •    LIVE    /    Offline rules    /    ESC leave",MINT,19)
-			label(69,565,reply,WHITE,17)
+			draw_multiline_string(font,Vector2(69,555),reply,HORIZONTAL_ALIGNMENT_LEFT,1050,17,2,Color(WHITE))
 		elif page!="play":
-			box(235,95,810,520,"0e1e26fa")
+			panel(235,95,810,520)
 			label(270,140,page.to_upper()+"    /    PAUSED",GOLD,23)
 			label(875,140,"ESC   Back")
 			if page=="pause":
-				var lines=["SHIFT   Quiet walk     /     Wheel   Zoom     /     F11   Full screen","R   Rest indoors or cancel treatment     /     F   Call out","B   Brace closed door     /     E   Break brace or toggle door","Click   Strike nearest infected     /     Right click   Interact","Trade beans for water. Ask trusted people to follow you.","Treat bleeding in your bag. A bite cannot be cured.","V   Dense glyphs: "+str(dense)+"       B   Audio: "+str(sound),"F5   Save      /      Q   Save and quit"]
-				for i in lines.size(): label(270,198+46*i,lines[i],WHITE,18)
+				var lines=["WASD   Move    I   Bag    T   Talk    E   Interact    C   Craft    M   Map    J   Log","SHIFT   Quiet walk     /     Wheel   Zoom     /     F11   Full screen","R   Rest indoors or cancel treatment     /     F   Call out","B   Brace closed door     /     E   Break brace or toggle door","Click   Strike nearest infected     /     Right click   Interact","Trade beans for water. Ask trusted people to follow you.","Treat bleeding in your bag. A bite cannot be cured.","V   Detail   "+["Low","Balanced","High"][quality]+"       B   Audio   "+("On" if sound else "Off"),
+				"L   Brightness   %d%%    P   Marker   %s    F2   Hide HUD"%[roundi(brightness*100),"On" if marker else "Off"],"F5   Save      /      Q   Save and quit"]
+				for i in lines.size(): label(270,184+42*i,lines[i],WHITE,18)
 			elif page=="map":
 				for b in w.seen:
 					var v=b-w.block(a.pos)
-					if absi(v.x)<=3 and absi(v.y)<=3: label(590+v.x*108,365+v.y*55,w.place(b),GOLD if v==Vector2i.ZERO else WHITE,14)
+					if absi(v.x)<=3 and absi(v.y)<=3: draw_map_point(v,b)
 			elif page=="journal":
-				var logbook=w.events.slice(-13)
+				var logbook=w.events.slice(maxi(0,w.events.size()-13-journal_offset),w.events.size()-journal_offset)
 				for i in logbook.size(): label(270,183+i*31,"%04d   %s"%[logbook[i][1]/20,logbook[i][2]])
 			else:
 				var items=rows()
@@ -270,3 +340,23 @@ func _draw():
 					label(270+380*(i/12),183+31*(i%12),("›   " if i==selection else "    ")+s,GOLD if i==selection else WHITE,17)
 				label(270,582,"↑ ↓   Select     ENTER   Use / Take / Make     X   Store from bag near cache",MINT)
 	if error!="": label(55,610,error,RED,22)
+
+func draw_map_point(v,b):
+	var x=584+v.x*107
+	var y=360+v.y*57
+	box(x-4,y-24,103,53,"223639")
+	if v==Vector2i.ZERO: box(x-4,y-24,103,3,GOLD)
+	label(x+4,y+6,w.place(b),GOLD if v==Vector2i.ZERO else WHITE,13)
+
+func preferences(write):
+	var cfg=ConfigFile.new()
+	var path="user://display.cfg"
+	if write:
+		for key in ["quality","brightness","marker","sound"]:
+			cfg.set_value("display",key,get(key))
+		if cfg.save(path)!=OK: error="Unable to save display settings."
+	elif cfg.load(path)==OK:
+		quality=clampi(int(cfg.get_value("display","quality",1)),0,2)
+		brightness=clampf(float(cfg.get_value("display","brightness",1)),.8,1.4)
+		marker=bool(cfg.get_value("display","marker",true))
+		sound=bool(cfg.get_value("display","sound",true))

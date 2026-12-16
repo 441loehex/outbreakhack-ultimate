@@ -5,3 +5,5 @@ dist/
 *.gguf
 evidence/*.import
 .toolchain/
+__pycache__/
+assets/visual/shape_*
