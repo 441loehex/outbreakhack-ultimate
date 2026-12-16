@@ -2,9 +2,7 @@ extends Node2D
 
 var w
 var zoom=.96
-var dense=true
 var font=ThemeDB.fallback_font
-var cam=Vector2.ZERO
 var alpha=0.0
 const INK="101c23"
 const GOLD="ffbd63"

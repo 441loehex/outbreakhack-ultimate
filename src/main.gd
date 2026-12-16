@@ -64,6 +64,7 @@ func captures():
 				if scene=="identities":
 					a.z=i%3!=0
 					if i%3==2: a.hp=0
+		if scene=="street": w.p.pos=Vector2(9.8,15.4)
 		if scene=="rain": w.tick=1880
 		if scene=="dusk": w.tick=10800
 		if scene in ["night","interior"]: w.tick=15600
@@ -108,6 +109,8 @@ func captures():
 
 func snap(root,scene,manifest):
 	landscape()
+	queue_redraw()
+	await RenderingServer.frame_post_draw
 	queue_redraw()
 	await RenderingServer.frame_post_draw
 	var img=get_viewport().get_texture().get_image()
@@ -318,7 +321,7 @@ func _draw():
 			draw_multiline_string(font,Vector2(69,555),reply,HORIZONTAL_ALIGNMENT_LEFT,1050,17,2,Color(WHITE))
 		elif page!="play":
 			panel(235,95,810,520)
-			label(270,140,page.to_upper()+"    /    PAUSED",GOLD,23)
+			label(270,140,"FIELD GUIDE" if page=="pause" else page.to_upper()+"    /    PAUSED",GOLD,23)
 			label(875,140,"ESC   Back")
 			if page=="pause":
 				var lines=["WASD   Move    I   Bag    T   Talk    E   Interact    C   Craft    M   Map    J   Log","SHIFT   Quiet walk     /     Wheel   Zoom     /     F11   Full screen","R   Rest indoors or cancel treatment     /     F   Call out","B   Brace closed door     /     E   Break brace or toggle door","Click   Strike nearest infected     /     Right click   Interact","Trade beans for water. Ask trusted people to follow you.","Treat bleeding in your bag. A bite cannot be cured.","V   Detail   "+["Low","Balanced","High"][quality]+"       B   Audio   "+("On" if sound else "Off"),
@@ -334,10 +337,11 @@ func _draw():
 			else:
 				var items=rows()
 				if items.is_empty(): label(270,210,"Empty")
-				for i in items.size():
+				var first=(selection/24)*24
+				for i in range(first,mini(first+24,items.size())):
 					var s=items[i]
 					if page=="craft": s+="     /     "+" + ".join(World.RECIPES[s])
-					label(270+380*(i/12),183+31*(i%12),("›   " if i==selection else "    ")+s,GOLD if i==selection else WHITE,17)
+					label(270+380*((i-first)/12),183+31*(i%12),("›   " if i==selection else "    ")+s,GOLD if i==selection else WHITE,17)
 				label(270,582,"↑ ↓   Select     ENTER   Use / Take / Make     X   Store from bag near cache",MINT)
 	if error!="": label(55,610,error,RED,22)
 

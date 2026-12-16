@@ -1,4 +1,9 @@
 $ErrorActionPreference = 'Stop'
 Set-Location "$PSScriptRoot/.."
-& './.toolchain/Godot_v4.7.2-stable_win64_console.exe' --headless --script tests/run.gd
-if ($LASTEXITCODE) { throw 'Scenario tests failed' }
+$engine = './.toolchain/Godot_v4.7.2-stable_win64_console.exe'
+& $engine --headless --import
+if ($LASTEXITCODE) { throw 'Import failed' }
+foreach ($suite in 'run','play','social','endurance','visual') {
+    & $engine --headless --script "tests/$suite.gd"
+    if ($LASTEXITCODE) { throw "Failed suite $suite" }
+}

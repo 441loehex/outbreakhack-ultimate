@@ -13,7 +13,6 @@ var hour=0.0
 var quality=1
 var light=1.0
 var visible_ids={}
-var shapes=false
 
 func _ready():
 	show_behind_parent=true
@@ -21,12 +20,11 @@ func _ready():
 	material=ShaderMaterial.new()
 	material.shader=SHADER
 	material.set_shader_parameter("ink",ATLAS)
-	shapes="--shape" in OS.get_cmdline_user_args() and OS.has_feature("editor")
 	var sizes={"shadow":1,"tool":1,"lot":2,"house":12,"room":3,"tree":4,"car":3,"door":3,"crate":2,"human":6,"sick":6}
 	for kind in sizes:
 		for i in sizes[kind]:
 			var key=kind+str(i)
-			textures[key]=load("res://assets/visual/"+("shape_" if shapes and kind not in ["shadow","tool"] else "")+key+".png")
+			textures[key]=load("res://assets/visual/"+key+".png")
 
 static func project(p:Vector2):
 	return Vector2(p.x*52-p.y*40,p.x*26+p.y*34)
@@ -38,7 +36,9 @@ func screen(pos):
 	return center_point+project(pos-camera)*scale_factor
 
 func update_scene(w,a,z,q,brightness):
-	if world!=w: pose.clear()
+	if world!=w:
+		pose.clear()
+		visible_ids.clear()
 	world=w
 	camera=w.p.prev.lerp(w.p.pos,a)
 	scale_factor=z
@@ -53,7 +53,7 @@ func update_scene(w,a,z,q,brightness):
 	if w.tick/1800%3==1: sun*=Vector3(.73,.88,.99)
 	material.set_shader_parameter("sunlight",sun*light)
 	material.set_shader_parameter("lamp",(1.-day)*(.95 if w.inside(camera) else .44))
-	material.set_shader_parameter("contrast",[.58,.74,.92][q])
+	material.set_shader_parameter("contrast",[.55,.69,.88][q])
 	queue_redraw()
 
 func paint(key,pos,offset,tint=Color.WHITE):
@@ -65,7 +65,7 @@ func paint(key,pos,offset,tint=Color.WHITE):
 
 func figure(a,position_on_map):
 	var delta=a.pos-a.prev
-	var state=pose.get(a.id,[0,0.,position_on_map])
+	var state=pose.get(a.id,[1,0.,position_on_map])
 	if delta.length_squared()>.00001:
 		state[0]=posmod(roundi(delta.angle()*4/PI),8)
 	state[1]+=minf(1.,position_on_map.distance_to(state[2]))
@@ -113,8 +113,8 @@ func _draw():
 			if l.brace: objects.append([depth-259 if cut else depth+2,"door2",door,Vector2(96,171),Color.WHITE])
 			for t in [Vector2(2.55,9.3),Vector2(13.45,5.1),Vector2(12.96,12.88)]:
 				var point=pos+t
-				var sway=sin((w.tick+fraction)*.067+r%40)*.026 if quality else 0.
-				objects.append([project(point).y,"tree"+str((r+int(t.x))%4),point+Vector2(sway,0),Vector2(210,405),Color.WHITE])
+				var wind=sin((w.tick+fraction)*.067+r%40)*.026 if quality else 0.
+				objects.append([project(point).y,"tree"+str((r+int(t.x))%4),point+Vector2(wind,0),Vector2(210,405),Color.WHITE])
 			if r%4!=3 or q==Vector2i.ZERO:
 				var point=pos+Vector2(4.5,15.1)
 				objects.append([project(point).y,"car"+str(r%3),point,Vector2(183,189),Color.WHITE])
@@ -131,7 +131,15 @@ func _draw():
 			figure(o[1],o[2])
 		else:
 			var delta=screen(o[2])-center_point
-			if o[1].begins_with("tree") and absf(delta.x)<195*scale_factor and delta.y>0 and delta.y<420*scale_factor: continue
+			if o[1].begins_with("tree") or o[1].begins_with("car"):
+				var fade=1.
+				for id in visible_ids:
+					var v=world.actors[id]
+					var distance=project(o[2]-v.pos)
+					if distance.y<0: continue
+					var obstacle=Vector2(185,417) if o[1].begins_with("tree") else Vector2(157,122)
+					fade=minf(fade,clampf(maxf((absf(distance.x)-obstacle.x+42)/42,(distance.y-obstacle.y+55)/55),.055,1.))
+				o[4].a=fade
 			if o[1].begins_with("house") and (camera.x<o[2].x+3 or camera.y<o[2].y+3) and absf(delta.x)<520*scale_factor and delta.y<80*scale_factor:
 				o[4].a=.24
 			paint(o[1],o[2],o[3],o[4])

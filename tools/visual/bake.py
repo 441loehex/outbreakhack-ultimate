@@ -146,7 +146,7 @@ def outside(n):
     for x in [4.1,9.3]: window(s,x,12,width=2.1 if n in [2,3,5,9] else 1.65)
     for y in [4.1,6.8,9.4]: window(s,13,y,True)
     s.block(6.82,12,0,1.36,.1,2.46,'efdfb7')
-    s.block(7,12.1,0,1,.04,2.27,'19232a')
+    s.block(7,12.1,0,1,.04,2.27,'121f24')
     for i in range(3): s.block(6.1+i*.12,12+i*.31,0,2.9-i*.24,.34,.29-.08*i,'ac9674')
     for x in [6.15,8.68]:
         s.block(x,12.92,0,.18,.18,2.55,'e4d6aa')
@@ -158,10 +158,13 @@ def outside(n):
         for j in range(17):
             t=j/17
             y,z=7.5+4.98*t,5.25-2.15*t
-            s.line((2.56,y,z),(13.48,y,z),rgb(roof,.59),3)
+            s.line((2.56,y,z),(13.48,y,z),rgb(roof,.42),4)
+            s.line((2.56,y+.06,z-.03),(13.48,y+.06,z-.03),rgb(roof,1.55),2)
             for k in range(20):
                 x=2.56+(k+j%2*.5)*.54
-                s.line((x,y,z),(x,y+.27,z-.12),rgb(roof,s.r.uniform(.63,1.44)),3)
+                kshade=s.r.uniform(.77,1.36)
+                s.face([(x,y+.07,z),(x+.52,y+.07,z),(x+.52,y+.26,z-.11),(x,y+.26,z-.11)],rgb(roof,kshade),2)
+                s.line((x,y,z),(x,y+.27,z-.12),rgb(roof,.48),3)
         for y in [2.6,12.48]: s.line((13.47,y,3.1),(13.47,7.5,5.25),'c9bc95',9)
         s.line((2.56,7.5,5.25),(13.48,7.5,5.25),'afa684',8)
         s.block(9.8,8,4.7,.78,.74,1.39,'a65d42')
@@ -181,6 +184,14 @@ def outside(n):
     for i in range(12):
         x=5.8+i*.28
         s.face([(x,12,2.92),(x+.28,12,2.92),(x+.28,13.4,2.53),(x,13.4,2.53)],('deac6c' if i%2 else 'b44f36') if n in [1,3,9] else roof,2)
+    if n==7:
+        for x in (4.0,11.0):
+            s.block(x,13,0,.32,.32,2.77,'d4c698')
+            s.block(x-.2,12.85,0,.65,.49,1.38,'ae4a37')
+            s.block(x-.1,13.33,.75,.49,.08,.54,'1e353c')
+        s.block(3,12,2.66,10,1.68,.37,'c0b780')
+    if n==9:
+        for j in range(3): s.line((3,12.4,3+j*.16),(13,12.4,3+j*.16),'ffd18a',5)
     s.save('house'+str(n))
 
 def room(n):
@@ -306,7 +317,8 @@ def props():
     for i in range(4):
         s=Sheet(420,477,(210,405),i)
         r=s.r
-        s.dot((.57,.14),110,46,'34443b',1)
+        for j in range(18):
+            s.dot((r.uniform(-.33,1.14),r.uniform(-.4,.57)),r.randint(26,60),r.randint(13,30),r.choice(['354336','374538','404d3b']),1)
         for k in range(13):
             a=k*2.4
             x,y=cos(a)*r.uniform(.6,1.7),sin(a)*r.uniform(.5,1.72)
@@ -324,11 +336,11 @@ def props():
             clusters.append((x*26+y*34-z*50,x,y,z))
         for _,x,y,z in sorted(clusters):
             c=['627d40','947f37','4b754b','995337'][i]
-            s.dot((x,y,z),32,24,rgb(c,.43),1)
-            for j in range(74):
+            s.dot((x,y,z),25,21,rgb(c,.43),1)
+            for j in range(63):
                 dx,dy=r.uniform(-.6,.6),r.uniform(-.6,.6)
                 h=r.uniform(-.45,.65)
-                s.dot((x+dx,y+dy,z+h),r.randrange(2,12),r.randrange(2,9),rgb(c,max(.33,.75+h*.97-dx*.31+(z-4)*.25)),1)
+                s.dot((x+dx,y+dy,z+h),r.randrange(2,10),r.randrange(2,8),rgb(c,max(.33,.75+h*.97-dx*.31+(z-4)*.25)),1)
         s.save('tree'+str(i))
 def people(n,zombie):
     s=Sheet(8*120,14*150,(0,0),n,(4,6))
@@ -363,14 +375,14 @@ def people(n,zombie):
                 s.line(a-.028*right,b-.028*right,c,max(2,int(r*.66)),4)
                 s.dot(b,r//2,r//2,c,4)
             for k in [-1,1]:
-                hip=hips+right*k*.13
-                foot=right*k*.16+up*(.06+.16*max(0,k*cos(frame*pi/4))*(frame<8))+f*(k*stride*.34+.13*sit)
+                hip=hips+right*k*.15
+                foot=right*k*.20+up*(.06+.16*max(0,k*cos(frame*pi/4))*(frame<8))+f*(k*stride*.34+.13*sit)
                 knee=(hip+foot)*.5+f*(.08+.24*sit+.1*abs(stride))
                 limb(hip,knee,pants,14)
                 limb(knee,foot,rgb(pants,.85),11)
                 limb(foot,foot+f*.16,'302824',10)
-            limb(hips,neck-up*.18,jacket,28)
-            limb(hips+up*.08,neck-up*.26,rgb(jacket,1.11),23)
+            limb(hips,neck-up*.18,jacket,32)
+            limb(hips+up*.08,neck-up*.26,rgb(jacket,1.11),25)
             s.line(hips+f*.16,neck+f*.11,'423636',3)
             for k in [-1,1]:
                 shoulder=neck+right*k*width-up*.12
@@ -385,7 +397,7 @@ def people(n,zombie):
                 s.dot(hand,5,5,skin,4)
                 if zombie: s.line(shoulder,elbow,'672e2c',5)
             head=neck+up*.15+f*(.055+lean*.49)
-            s.dot(head,11,13,skin,4)
+            s.dot(head,10,12,skin,4)
             s.dot(head+up*.135,12,8,hair,4)
             if f[0]*26+f[1]*34<0: s.dot(head,11,11,hair,4)
             else:
