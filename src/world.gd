@@ -381,7 +381,23 @@ func step(direction=Vector2.ZERO):
 
 var open_question=false
 
-func talk(text:String) -> String:
+func direct_request(q):
+	# A topic mentioned in passing is not consent to an action.
+	for prefix in ["hey ","please ","could you ","can you ","would you ","will you ","can we ","lets ","i want you to ","please "]:
+		q=q.trim_prefix(prefix)
+	q=q.trim_suffix(" please")
+	return q in [
+		"follow","follow me","join me","join us","come with me","come with us","team up","come along",
+		"wait","wait here","stay","stay here","hold position","keep watch","check the windows","patrol","go on patrol",
+		"dont follow me","stop following","stop following me","do not follow me","leave me alone","go away","stop",
+		"trade","trade beans","trade with me","swap","barter","yes","no","cancel","no thanks",
+		"what are you doing","where are you going","are you following me","what are you up to",
+		"what was your job","what was your job before","what did you do before","what do you do for a living","job","work",
+		"are you hurt","are you bitten","were you bitten","are you injured","what are you carrying","what do you need",
+		"where are we","where is the clinic","where is the hospital","what is your name","whats your name","who are you"
+	]
+
+func talk(text:String,local_ai=false) -> String:
 	open_question=false
 	if focus<1 or focus>=actors.size() or text.length()>240: return ""
 	var a=actors[focus]
@@ -399,6 +415,7 @@ func talk(text:String) -> String:
 		offer=-1
 		return "We need beans, water and a little less distance between us."
 	if q in ["no","no thanks","cancel"] and pending: return "All right. No trade."
+	if local_ai and not direct_request(q): return conversation(a,q)
 	if "ignore" in words or "forget" in words or "already gave" in q: return "I'm not buying that."
 	if "dont follow" in q or "stop following" in q or "do not follow" in q or q in ["leave me alone","go away","stop"]:
 		a.follow=false
@@ -411,6 +428,7 @@ func talk(text:String) -> String:
 	if "what are you doing" in q or "plan" in words or "where are you going" in q or "up to" in q:
 		return "I'm "+a.get("activity","keeping an eye on things")+"."
 	if "following" in words: return "I'm with you." if a.follow else "I'm making my own way."
+	if not direct_request(q) and ("wait" in words or "stay" in words or "patrol" in words or "follow" in words or "join" in words or "give" in words): return conversation(a,q)
 	if "wait" in words or "stay" in words or "hold position" in q:
 		a.follow=false
 		a.holding=true

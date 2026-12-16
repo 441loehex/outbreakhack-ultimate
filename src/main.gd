@@ -219,7 +219,7 @@ func dialogue_test():
 		submit(prompt)
 		while pending_actor>=0: await get_tree().process_frame
 		print("Dialogue test ",source," ",reply)
-		if source!="Local AI" or reply.is_empty():
+		if source!="Local AI" or reply.is_empty() or ("name" in prompt and not "milo" in reply.to_lower()):
 			get_tree().quit(1)
 			return
 	get_tree().quit()
@@ -245,7 +245,7 @@ func submit(s):
 		brain.cancel()
 		pending_actor=-1
 		last_question=s.strip_edges()
-		fallback=w.talk(s)
+		fallback=w.talk(s,brain.alive())
 		field.clear()
 		var a=w.actors[w.focus]
 		if w.open_question and brain.alive():
