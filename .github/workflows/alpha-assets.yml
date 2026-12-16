@@ -7,7 +7,7 @@ jobs:
   stage:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -18,11 +18,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49911261228" | jq -e '.conclusion=="success" and .head_sha=="e6d4a9af25c80a87077853af98644b5b67a6bc82"'
-          gh api "repos/$GITHUB_REPOSITORY/releases/485496900" | jq -e '.draft and .prerelease and .tag_name=="v0.1.0-alpha.4" and .target_commitish=="e6d4a9af25c80a87077853af98644b5b67a6bc82"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49914067758" | jq -e '.conclusion=="success" and .head_sha=="64b1d80658a5fba82a3d915af46ec5ecf398b2d3"'
+          gh api "repos/$GITHUB_REPOSITORY/releases/485513496" | jq -e '.draft and .prerelease and .tag_name=="v0.1.0-alpha.5" and .target_commitish=="64b1d80658a5fba82a3d915af46ec5ecf398b2d3"'
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          run-id: 49911261228
+          run-id: 49914067758
           github-token: ${{ github.token }}
           name: windows-alpha
           path: dist
@@ -35,8 +35,8 @@ jobs:
           tr -d '\r' < SHA256SUMS.txt > checksums
           sha256sum --check checksums
           unzip -t Portable.zip
-          gh release upload v0.1.0-alpha.4 Portable.zip OutbreakSetup.exe SHA256SUMS.txt ../THIRD_PARTY_NOTICES.md ../evidence/npc/conversation.png
+          gh release upload v0.1.0-alpha.5 Portable.zip OutbreakSetup.exe SHA256SUMS.txt ../THIRD_PARTY_NOTICES.md
           mkdir confirm
-          gh release download v0.1.0-alpha.4 -D confirm
+          gh release download v0.1.0-alpha.5 -D confirm
           cd confirm
           sha256sum --check ../checksums

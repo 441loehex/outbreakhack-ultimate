@@ -107,3 +107,9 @@ Commit e6d4a9af25c80a87077853af98644b5b67a6bc82. The conversation test injects G
 The panel was captured after the second submitted question under Xvfb with Mesa llvmpipe. A separate disposable test loaded the world script from 25a8951, saved at tick 80, loaded through the new world script, checked all actors for equality and ran 250 additional ticks. The release installer smoke test exercises a clean install and same-version replacement on Windows. The save test runs separately under Linux.
 
 The parser recognizes English phrases. It can miss paraphrases or misread mixed requests. NPC activities describe navigation goals. Window and shelf inspections have no separate interaction animation. Trading, inventory use, looting and movement use world actions.
+
+## Local AI alpha 5
+
+The [Windows build](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49914067758) at 64b1d80658a5fba82a3d915af46ec5ecf398b2d3 passed a two-turn inference test in the installed executable. The test asks about coping with loneliness after mentioning a dog named Milo. It requires the Local AI path on both turns and Milo in response to a follow-up asking the dog's name. An earlier build failed the smoke stage. The first routing implementation incorrectly handled that follow-up as an NPC introduction. The corrected version reserves specific requests for rules.
+
+[Linux test output](../evidence/dialogue/linux.txt) covers direct requests, ten conversational prompts, isolation of speaker history, parsing, trade confirmation, keyboard input, visual checks, imported textures, simulation and endurance. Linux used synthetic data for the HTTP transport check. The real model check ran on the Windows runner. No target-laptop timing, fluency score, general memory guarantee or comparative model benchmark is claimed.
