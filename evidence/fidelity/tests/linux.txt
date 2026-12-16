@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1720 checks, 0 failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Playable input path: passed
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+32 fallback prompts plus offscreen trade, interruption and revisits. Failures: 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+3184 visual checks, 0 failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+76 plates preserved exact RGBA and 672 hand positions checked
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+minutes=180 humans alive including player=22 turned=11 events=654 records=133 player dead=false
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+people/infected [32, 100] ticks=400 p50/p95/p99 us=740/1622/2458 peak engine bytes=30308165
+people/infected [50, 200] ticks=400 p50/p95/p99 us=1827/3578/5294 peak engine bytes=30308165
+people/infected [100, 500] ticks=400 p50/p95/p99 us=6397/13101/17094 peak engine bytes=30308165

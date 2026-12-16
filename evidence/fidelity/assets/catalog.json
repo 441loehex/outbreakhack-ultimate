@@ -1,0 +1,1339 @@
+{
+  "section0": {
+    "offset": [
+      84,
+      483
+    ],
+    "size": [
+      881,
+      588
+    ],
+    "source": "0d64027f9c46532d4d7f18398bb198f03f2effcc822770c74df54dd82d10d3b1",
+    "materials": [
+      "wood",
+      "concrete",
+      "brick",
+      "soil"
+    ]
+  },
+  "root0": {
+    "offset": [
+      166,
+      373
+    ],
+    "size": [
+      109,
+      61
+    ],
+    "source": "f3c105d03f76ea6b9ffb329d0ac8c95f8cdc6358975eba31fec6e5c22da9be21",
+    "materials": [
+      "wood",
+      "bark",
+      "shade"
+    ]
+  },
+  "shadow0": {
+    "offset": [
+      49,
+      29
+    ],
+    "size": [
+      63,
+      31
+    ],
+    "source": "f80d95881bf356f26a36f2241f869f8d6000ac7b627e3cad940cdc6a67f4e795",
+    "materials": [
+      "shade"
+    ]
+  },
+  "door0": {
+    "offset": [
+      67,
+      45
+    ],
+    "size": [
+      59,
+      143
+    ],
+    "source": "20ebef00f7e489d954062e092f48cb45b442489dc602d31e7db103fdd950c787",
+    "materials": [
+      "wood",
+      "siding",
+      "glass"
+    ]
+  },
+  "door1": {
+    "offset": [
+      33,
+      45
+    ],
+    "size": [
+      47,
+      148
+    ],
+    "source": "f616289e90a016ff4a1e27dde9e221374c9b7520d38fc6c66267af85a7ff41c2",
+    "materials": [
+      "siding"
+    ]
+  },
+  "door2": {
+    "offset": [
+      45,
+      74
+    ],
+    "size": [
+      89,
+      99
+    ],
+    "source": "7589fc74ca146dee1556908e08c5ccaaf5540e411af0c2efde4d04aa51d63f2c",
+    "materials": [
+      "wood",
+      "steel"
+    ]
+  },
+  "crate0": {
+    "offset": [
+      27,
+      0
+    ],
+    "size": [
+      91,
+      118
+    ],
+    "source": "80514a4d719853d8dfe5055fa6aa835afafff80fdfc21ad066c80476b90f1bbb",
+    "materials": [
+      "asphalt",
+      "leaf",
+      "wood",
+      "siding",
+      "steel"
+    ]
+  },
+  "crate1": {
+    "offset": [
+      27,
+      25
+    ],
+    "size": [
+      91,
+      93
+    ],
+    "source": "bc8c232b512caa701d7bbb65d5b68e4aab1cc8bb3e5b09ee3fc4b47afa3b3d5e",
+    "materials": [
+      "leaf",
+      "wood",
+      "siding",
+      "steel"
+    ]
+  },
+  "kit0": {
+    "offset": [
+      10,
+      8
+    ],
+    "size": [
+      30,
+      54
+    ],
+    "source": "25932d627f3d00f281277558aa495a5fb3c05d28b17fba1e46abb209f5560d5b",
+    "materials": [
+      "steel"
+    ]
+  },
+  "kit1": {
+    "offset": [
+      21,
+      8
+    ],
+    "size": [
+      13,
+      54
+    ],
+    "source": "7e2a9a754b783bf0d5f26e82f73a93f76ab2374a24bc96d37a15262a381e3aee",
+    "materials": [
+      "steel"
+    ]
+  },
+  "kit2": {
+    "offset": [
+      19,
+      7
+    ],
+    "size": [
+      10,
+      55
+    ],
+    "source": "78e51755d9524bcfd1ae95192b14227c16ac27d252f969d4b6ea93fe7f6a004d",
+    "materials": [
+      "wood",
+      "steel"
+    ]
+  },
+  "kit3": {
+    "offset": [
+      21,
+      4
+    ],
+    "size": [
+      19,
+      58
+    ],
+    "source": "b4966854c633609b250552ff07c9e603f68cc5356165fbca904d531b7b35a0b5",
+    "materials": [
+      "steel"
+    ]
+  },
+  "kit4": {
+    "offset": [
+      15,
+      4
+    ],
+    "size": [
+      20,
+      58
+    ],
+    "source": "20a5cf099e3ba9f87404e6abd158d156bce5787524f0a257b9a4adf5e3952d2a",
+    "materials": [
+      "steel"
+    ]
+  },
+  "kit5": {
+    "offset": [
+      19,
+      7
+    ],
+    "size": [
+      12,
+      55
+    ],
+    "source": "1ebee2a42e3585ef5e8f60a3c33097fe2dec353abf5affc41dd61c3cfd411d7a",
+    "materials": [
+      "wood",
+      "steel"
+    ]
+  },
+  "kit6": {
+    "offset": [
+      16,
+      5
+    ],
+    "size": [
+      30,
+      57
+    ],
+    "source": "0962759d43faed3ff313d1564aca5ed19a1e4d318cc850f63b8ef6c0cbbad575",
+    "materials": [
+      "steel"
+    ]
+  },
+  "kit7": {
+    "offset": [
+      12,
+      2
+    ],
+    "size": [
+      25,
+      60
+    ],
+    "source": "f85e5f6f1164ce6397dbee84812f06b7712930bb3c446813905c1570d23b770f",
+    "materials": [
+      "steel"
+    ]
+  },
+  "tree0": {
+    "offset": [
+      20,
+      19
+    ],
+    "size": [
+      356,
+      432
+    ],
+    "source": "08d9a3f2e4e1777b49be38a40a4423b775deba658e8f8f5eb89fcb734d9729a0",
+    "materials": [
+      "leaf",
+      "grass",
+      "bark",
+      "shade"
+    ]
+  },
+  "tree1": {
+    "offset": [
+      10,
+      26
+    ],
+    "size": [
+      366,
+      425
+    ],
+    "source": "077d935ec5d6c3eefa852181bac55815694a5476217c12c3ed965221cd81fac1",
+    "materials": [
+      "leaf",
+      "grass",
+      "bark",
+      "shade"
+    ]
+  },
+  "tree2": {
+    "offset": [
+      32,
+      0
+    ],
+    "size": [
+      344,
+      451
+    ],
+    "source": "9a5f5ac48e5968a13b0e544ae76fb80d1d15e5dd99b631b80cbdd88adb7ce672",
+    "materials": [
+      "leaf",
+      "grass",
+      "bark",
+      "shade"
+    ]
+  },
+  "tree3": {
+    "offset": [
+      15,
+      27
+    ],
+    "size": [
+      364,
+      424
+    ],
+    "source": "fb972d65bc0a2f17bab99f06dbf50d999eed54eda68fd650f196cd4379d44016",
+    "materials": [
+      "leaf",
+      "grass",
+      "bark",
+      "shade"
+    ]
+  },
+  "car0": {
+    "offset": [
+      23,
+      18
+    ],
+    "size": [
+      323,
+      249
+    ],
+    "source": "4b08bcd5a521e4186d8fb4bb06dc5b01bbff6da047fdf54728c269f8a136046a",
+    "materials": [
+      "glass",
+      "steel",
+      "rubber",
+      "shade"
+    ]
+  },
+  "room0": {
+    "offset": [
+      84,
+      360
+    ],
+    "size": [
+      881,
+      711
+    ],
+    "source": "43426bc3879f089b23d089d2cb9cafe967996a25d44014a3d834ad4aa020e630",
+    "materials": [
+      "asphalt",
+      "leaf",
+      "wood",
+      "siding",
+      "fabric",
+      "glass",
+      "steel",
+      "paper"
+    ]
+  },
+  "car1": {
+    "offset": [
+      23,
+      18
+    ],
+    "size": [
+      323,
+      249
+    ],
+    "source": "97e8489eb2ebc1ab82935ece1d3706ef46362d0a798e0ffa01745ddee085e795",
+    "materials": [
+      "glass",
+      "steel",
+      "rubber",
+      "shade"
+    ]
+  },
+  "room1": {
+    "offset": [
+      84,
+      360
+    ],
+    "size": [
+      881,
+      711
+    ],
+    "source": "daeaf10f6512a41b9c1c26b1b3d7743b3cef3da35ead70049cbaa4c396f66bd4",
+    "materials": [
+      "asphalt",
+      "leaf",
+      "wood",
+      "siding",
+      "fabric",
+      "glass",
+      "steel",
+      "paper"
+    ]
+  },
+  "car2": {
+    "offset": [
+      23,
+      18
+    ],
+    "size": [
+      323,
+      249
+    ],
+    "source": "1d0549dc21ba36fa50b9a49639297fc51eade5308b12c664572c472b5104b17a",
+    "materials": [
+      "glass",
+      "steel",
+      "rubber",
+      "rust",
+      "shade"
+    ]
+  },
+  "room2": {
+    "offset": [
+      84,
+      360
+    ],
+    "size": [
+      881,
+      711
+    ],
+    "source": "63450dcbcbc5fb147ad8204d0fc9ef04082bac790e5f9babbc7e91c18696a7bc",
+    "materials": [
+      "asphalt",
+      "wood",
+      "siding",
+      "fabric",
+      "glass",
+      "steel",
+      "paper"
+    ]
+  },
+  "lot0": {
+    "offset": [
+      8,
+      6
+    ],
+    "size": [
+      1473,
+      961
+    ],
+    "source": "236134cdeffdc13efdbb5239fd5634d3c9340d469baf7dc050c3947b1b81d47a",
+    "materials": [
+      "asphalt",
+      "leaf",
+      "wood",
+      "concrete",
+      "steel",
+      "grass",
+      "soil"
+    ]
+  },
+  "lot1": {
+    "offset": [
+      8,
+      6
+    ],
+    "size": [
+      1473,
+      961
+    ],
+    "source": "ecbf8362b9d89fd1a5b180090417125940c938faa3c4cef230fb085cbfce1bd9",
+    "materials": [
+      "asphalt",
+      "leaf",
+      "wood",
+      "concrete",
+      "steel",
+      "grass",
+      "soil"
+    ]
+  },
+  "house0": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "44d48c9ee372be366f73b259ae359cc3c1a8b1986711c15c3c1d2601355727e7",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch0": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "ee0e20d805a2b73553076b5cd40dfcfe67666cb3f4ef93f8086fcb8888b92788",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof0": {
+    "offset": [
+      42,
+      324
+    ],
+    "size": [
+      964,
+      749
+    ],
+    "source": "51e7d3ecd3efcecd63af86700538ea94e9d230348a3549068ba926c2330d930e",
+    "materials": [
+      "wood",
+      "siding",
+      "roof"
+    ]
+  },
+  "house1": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "af1b3710e3a708a21125d83904934bb0608504137f816acce051eb01f90f2799",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch1": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "a8ec0c50bded985ca1cf539c9cd1c547dbc32b6345f53d4e4658b6f932477c11",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof1": {
+    "offset": [
+      42,
+      324
+    ],
+    "size": [
+      964,
+      749
+    ],
+    "source": "df995a9ef8c79c82a466d01279ac7501a12d3d453ff210c219bc001e2aa7a6ea",
+    "materials": [
+      "wood",
+      "siding",
+      "roof",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house2": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "36ead83dd0766ab57b195f6e47becc100af7c3eab6259424d390cbbd181d0f74",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch2": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "6598003e7d5689baf6ab1e61af82362110b0763bb276c04440d6619e8ce7678c",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof2": {
+    "offset": [
+      44,
+      330
+    ],
+    "size": [
+      933,
+      743
+    ],
+    "source": "aa28b590900fbcc54640ecca5114791742f2ea39aae33e33207d5b1424f7af6b",
+    "materials": [
+      "wood",
+      "siding",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house3": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "55cb8d16923b6243b7f75cffe649f754684f7325bc949010b2ed0a76bc5e855a",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch3": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "31a569dfd395871775f8a368912d6b1f7e65ac8a657dca4633573f10b82469f0",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof3": {
+    "offset": [
+      44,
+      330
+    ],
+    "size": [
+      933,
+      743
+    ],
+    "source": "0481b020e8c4abebc8d1b28c5295ff67c8b37832cfbb3ff95eb9c5e0eb1e173a",
+    "materials": [
+      "wood",
+      "siding",
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house4": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "1bbf1eb5f67f00346275db85a7cdc3ad14a1cbd4ef3bfeae2d3c5f0c9d1fdb3e",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch4": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "a9329040a863c47508f4bddd03639f9a605dcb2dd2d343cb88b84985d96c9141",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof4": {
+    "offset": [
+      44,
+      330
+    ],
+    "size": [
+      933,
+      743
+    ],
+    "source": "8875b5405910f53ba3e2250db4f5afe824016d49e1f87c2d9da7849be3c61e4d",
+    "materials": [
+      "wood",
+      "siding",
+      "brick",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house5": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "c4fc52fd1e526b85c77d4e0f000d81e901c4985c3f0d0deccabb0b41b47d4236",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch5": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "26b750784d20457ba61c6c2e77732dbd72c778d97ff113bc63a3fb8936597a04",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof5": {
+    "offset": [
+      44,
+      330
+    ],
+    "size": [
+      933,
+      743
+    ],
+    "source": "ffb7ff607797444d23e5f2cf4652b861ea25535bd107bf1c7fd77abd9f7b48a5",
+    "materials": [
+      "wood",
+      "siding",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house6": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "6b469bd66e996eaeac197ac2f0ee358901cd8219cf083ddc289e333c92ea89ec",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch6": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "19aac6144909eb2207491c8b8db4886958f83231323d8702672763a14539e7aa",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof6": {
+    "offset": [
+      42,
+      324
+    ],
+    "size": [
+      964,
+      749
+    ],
+    "source": "27c12f6f1c28cfdd68332c790d4117a97370d695ddd11d50837f59e57c0c1d98",
+    "materials": [
+      "wood",
+      "siding",
+      "roof",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house7": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "0907c99c6eb57fb5bacdeaa9c3f068d6301fbf6f944280498c6797c87e1a0d25",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch7": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "7c392764e9e7ec609850539a6aded7cddd33ca5d966eda34b55a2b7ea23f3d3b",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof7": {
+    "offset": [
+      17,
+      330
+    ],
+    "size": [
+      960,
+      746
+    ],
+    "source": "f33d4abcd3838594cc2bf05ecab0d9abfd5143a5e1634b20b88d287f9954bcac",
+    "materials": [
+      "wood",
+      "siding",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house8": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "cdbc70ffa5721db27ca8f868822654f03e01f220397bc548df8b9c43b9a4a915",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch8": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "f3a627d23364e40b287fb079c16d5a4762258de5271ecd8b7df77f061f8a4800",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof8": {
+    "offset": [
+      44,
+      330
+    ],
+    "size": [
+      933,
+      743
+    ],
+    "source": "78a7a50a199852795ad6dec7a1591fad04a61e35d7253a9bbd56e41660573d3d",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house9": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "75b55494edf546f4666eadf5a2b84533d455210a227ff8fb10caa8ab27c1fbf2",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch9": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "7acb82d61ec09914e1d7e51440bb4b536d84faa4f5d479425336a369060ac8db",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof9": {
+    "offset": [
+      44,
+      330
+    ],
+    "size": [
+      933,
+      743
+    ],
+    "source": "509a91411b4d5c2a8045bd3a5185822ef1b4a9458ad764f903362569c18def77",
+    "materials": [
+      "wood",
+      "siding",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house10": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "e4db077fd17d550bec7c51bb9486e60c522f27427e75aa9d4df7e045be0e257f",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch10": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "d04e590a09a1c2230de82fbe27b966fd9854d42bb274b93e4214a995eb3a4329",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof10": {
+    "offset": [
+      42,
+      324
+    ],
+    "size": [
+      964,
+      749
+    ],
+    "source": "e4ad679dbab6090fcc280483c97aa5a6b0e30660dd3ac719938b20bb227fbf9c",
+    "materials": [
+      "wood",
+      "siding",
+      "concrete",
+      "roof",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "grass",
+      "bark",
+      "rust",
+      "blood",
+      "paper"
+    ]
+  },
+  "house11": {
+    "offset": [
+      80,
+      349
+    ],
+    "size": [
+      890,
+      725
+    ],
+    "source": "8e94ae3d09e83f72bf47ec24e1f5e444ca9e7298d7570a1106a516867acc1e62",
+    "materials": [
+      "wood",
+      "siding",
+      "glass",
+      "brick"
+    ]
+  },
+  "porch11": {
+    "offset": [
+      198,
+      796
+    ],
+    "size": [
+      160,
+      208
+    ],
+    "source": "9594c44e072eec0566ecb6f1f98724f08f9e1cfb9b95dd0cc4601e0a1ea483e2",
+    "materials": [
+      "siding"
+    ]
+  },
+  "roof11": {
+    "offset": [
+      42,
+      324
+    ],
+    "size": [
+      964,
+      749
+    ],
+    "source": "ca880336acaa6943441fa37526960085e6da02fe7b386764a5a5e881a7eb18bc",
+    "materials": [
+      "wood",
+      "siding",
+      "roof",
+      "brick"
+    ]
+  },
+  "human0": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "bab7f9e7e89dd6e0173429bc67cef0687159d54f727129757dbf399d9ad7f016",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber"
+    ]
+  },
+  "sick0": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "dc530998f22cb7b1c3e61b9bac10c53bfbe0a35ac27bad43daa658403032948e",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "blood"
+    ]
+  },
+  "human1": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "aa0799c3b20dcf299c40b4e0134efba81e7456af0c924c97b7353b0068bebb8e",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber"
+    ]
+  },
+  "sick1": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "795fd9111ce56b9c5b4cc33287f3709c771ab816be7930bba39a4e7907abbdde",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "blood"
+    ]
+  },
+  "human2": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "88dee82ec4235271d74a19b80a0c4bf4d6d1e1c29b4176cbbcec0ff85076559e",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber"
+    ]
+  },
+  "sick2": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "21ff61c0185f97795c9a7a15aa8d382c3b746d2689125bbc56445fc7f0f4c023",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "blood"
+    ]
+  },
+  "human3": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "52de8512a5bb5b45f9dde3dd79f5ea997544c0f2bbfa09f83a3d0ecc9a0355f8",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber"
+    ]
+  },
+  "sick3": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "34565ac5ef19c4ee3d6ddacfee9613d915bc4a8b96748ddba6a2f664c80e0a6e",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "blood"
+    ]
+  },
+  "human4": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "a851dabe739a5f8b1e68abb5087f60d959302de0f39e4671b4de939f7f9587a6",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber"
+    ]
+  },
+  "sick4": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "c85e8ed0dab1bd416733fdd57b440d4097a14e2fde0ac711d23889b9348d70b3",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "blood"
+    ]
+  },
+  "human5": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "64eaeb52e67880ec69a59d97197b42281eae914336e4a1cf9f1bbd0ceb16af40",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber"
+    ]
+  },
+  "sick5": {
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      960,
+      2100
+    ],
+    "source": "b30ab211a91211feed372b51f8cbfa1ca2f134626870d85a791c5dfb7f23f4d1",
+    "materials": [
+      "fabric",
+      "steel",
+      "skin",
+      "hair",
+      "rubber",
+      "blood"
+    ]
+  }
+}

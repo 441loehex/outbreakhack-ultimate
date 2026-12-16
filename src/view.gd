@@ -1,7 +1,7 @@
 extends Node2D
 
 var w
-var zoom=.96
+var zoom=1.0
 var font=ThemeDB.fallback_font
 var alpha=0.0
 const INK="101c23"
@@ -23,7 +23,7 @@ func landscape():
 	presenter.update_scene(w,alpha,zoom,quality,brightness)
 var marker=true
 var hud=true
-var desired_zoom=.96
+var desired_zoom=1.0
 var last_message=""
 var message_tick=0
 var journal_offset=0
@@ -46,7 +46,7 @@ func hud_view(page):
 		box(x,72,61,3,"405254")
 		box(x,72,.61*value,3,RED if value<26 else (GOLD if i==0 else MINT))
 	if marker:
-		var y=presenter.center_point.y-120*zoom
+		var y=presenter.center_point.y-120*presenter.scale_factor
 		draw_colored_polygon(PackedVector2Array([Vector2(633,y),Vector2(647,y),Vector2(640,y+7)]),Color(GOLD))
 	var warn=("BITTEN   " if a.bite>=0 else "")+("BLEEDING   " if a.bleed else "")+a.busy.to_upper()
 	if warn!="":

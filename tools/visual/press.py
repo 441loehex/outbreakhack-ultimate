@@ -15,11 +15,11 @@ STOCK={
 'wood':(',-:_.=/\\i',.27,37,.055,.5),
 'siding':(',-|=+_:;',.21,41,.08,.28),
 'fabric':('><:/\\i|v+;',.36,51,.1,.35),
-'glass':('/\\=.-+~',.17,64,.04,-.6),
+'glass':('/\\=.-',.17,55,.04,-.6),
 'concrete':('.,;:-_',.12,26,.04,0),
 'roof':('=:-/~\\+^',.46,39,.14,.12),
 'brick':('_-=+:;',.24,39,.09,.75),
-'steel':('i_=\\/:+',.16,52,.11,-.2),
+'steel':('i_=\\/:',.28,56,.11,-.2),
 'skin':(':.\\,;/',.09,36,.07,.45),
 'hair':('Yiv/\\|',.51,47,.09,.54),
 'rubber':('-.,:_',.12,21,.07,-.2),
@@ -115,10 +115,11 @@ def print_plate(im,cell=(6,9),proof=False):
     ids=np.zeros(len(mask),np.uint8)
     for k,(options,p,g,relief,t) in enumerate(stock):
         if not p: continue
-        take=np.where((label==k)&(mask.sum(1)>2)&((phase>1-p*.77)|(deviation>11)))[0]
+        take=np.where((label==k)&(mask.sum(1)>2)&((phase>1-p*.93)|(deviation>11)))[0]
         if not len(take): continue
         target=.035+mean[take]*.00052+phase[take]*.062
         score=sig[take]@basis[options].T/(w*h)-abs(target[:,None]-density[options])*1.15
+        score+=.069*np.cos(x[take,None]*.81+j[take,None]*.49+np.arange(len(options))*2.4)
         ids[take]=options[np.argmax(score,axis=1)]
     ink=stamps(w,h)[ids].reshape(height//h,width//w,h,w).transpose(0,2,1,3).reshape(height,width)
     gain=np.array([0]+[v[2] for v in stock],np.float32)[mat]
@@ -127,7 +128,7 @@ def print_plate(im,cell=(6,9),proof=False):
     # Simulated surface normals from value relief plus explicitly shaded source planes.
     dy,dx=np.gradient(y)
     shade=(dx*.53+dy*.82).clip(-45,45)*relief
-    shift=gain*(ink-.095)*np.where(y>168,-1.,1.)+shade
+    shift=gain*(ink-.073)*np.where(y>168,-1.,1.)+shade
     colors+=shift[:,:,None]*np.stack((1+warmth*.23,np.ones_like(y),1-warmth*.34),2)
     result=np.empty_like(data)
     result[:,:,:3]=colors.clip(0,255)

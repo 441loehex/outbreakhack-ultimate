@@ -43,17 +43,18 @@ func captures():
 	var root="user://visual"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(root))
 	var manifest=[]
-	var scenes=["encounter","street","interior","clinic","dusk","rain","night","open","brace","talk","bag","map","title","close","combat","death","directions","identities","pause","unmarked"]
+	var scenes=["encounter","street","interior","clinic","dusk","rain","night","open","brace","talk","bag","map","title","close","combat","death","directions","identities","pause","unmarked","empty","threshold","kit","wide"]
+	for i in 5: scenes.append("phase"+str(i))
 	for scene in scenes:
 		w=World.new()
 		w.start(2023,2 if scene=="clinic" else 0)
 		page="play"
 		field.hide()
 		hud=scene!="unmarked"
-		zoom=.96
+		zoom=1.0
 		if scene in ["street","dusk","rain","night","combat","death","directions","identities"]:
 			w.p.pos=Vector2(7.5,15.7)
-			zoom=.72 if scene=="street" else .89
+			zoom=1.0
 		if scene in ["directions","identities"]:
 			hud=false
 			w.p.pos=Vector2(8,15.2)
@@ -65,10 +66,18 @@ func captures():
 					a.z=i%3!=0
 					if i%3==2: a.hp=0
 		if scene=="street": w.p.pos=Vector2(9.8,15.4)
+		if scene=="wide": zoom=1./presenter.pixels
+		if scene=="empty": w.lot(Vector2i.ZERO).stash.clear()
+		if scene=="threshold":
+			w.act(w.p,"door")
+			w.p.pos=Vector2(7.5,11.5)
+		if scene=="kit":
+			page="bag"
+			w.p.bag=World.GEAR.duplicate()
 		if scene=="rain": w.tick=1880
 		if scene=="dusk": w.tick=10800
 		if scene in ["night","interior"]: w.tick=15600
-		if scene in ["close","interior"]: zoom=1.38
+		if scene in ["close","interior"]: zoom=2.0
 		if scene in ["open","brace"]:
 			w.p.pos=Vector2(7.5,12.76)
 			if scene=="open": w.act(w.p,"door")
@@ -86,6 +95,9 @@ func captures():
 			reply=w.talk("What was your job?")
 			field.placeholder_text="Enter to send    /    Esc to leave"
 			field.show()
+		if scene.begins_with("phase"):
+			w.p.pos.x+=int(scene.right(1))*.2/52.
+			hud=false
 		w.p.prev=w.p.pos
 		await snap(root,scene,manifest)
 	if "--motion" in OS.get_cmdline_user_args():
@@ -116,7 +128,7 @@ func snap(root,scene,manifest):
 	var img=get_viewport().get_texture().get_image()
 	var path=root+"/"+scene+".png"
 	if img.save_png(path)!=OK: push_error("Could not save "+scene)
-	manifest.append({"frame":scene,"sha256":FileAccess.get_sha256(path),"tick":w.tick,"position":[w.p.pos.x,w.p.pos.y],"zoom":zoom,"page":page,"size":[img.get_width(),img.get_height()],"quality":quality,"seed":w.key,"engine":Engine.get_version_info().string,"device":RenderingServer.get_video_adapter_name()})
+	manifest.append({"frame":scene,"sha256":FileAccess.get_sha256(path),"tick":w.tick,"position":[w.p.pos.x,w.p.pos.y],"zoom":zoom,"physical_scale":presenter.scale_factor*presenter.pixels,"page":page,"size":[img.get_width(),img.get_height()],"quality":quality,"seed":w.key,"engine":Engine.get_version_info().string,"device":RenderingServer.get_video_adapter_name()})
 
 
 func beep(hz):
@@ -145,7 +157,7 @@ func _notification(what):
 
 func _process(dt):
 	if capture: return
-	zoom=lerpf(zoom,desired_zoom,1.-exp(-dt*13))
+	zoom=desired_zoom
 	if page in ["play","talk"]:
 		acc+=minf(dt,0.2)
 		while acc>=World.STEP:
@@ -208,8 +220,8 @@ func _input(e):
 		match e.button_index:
 			MOUSE_BUTTON_RIGHT: interact()
 			MOUSE_BUTTON_LEFT: strike()
-			MOUSE_BUTTON_WHEEL_UP: desired_zoom=minf(1.65,desired_zoom+.1)
-			MOUSE_BUTTON_WHEEL_DOWN: desired_zoom=maxf(.68,desired_zoom-.1)
+			MOUSE_BUTTON_WHEEL_UP: desired_zoom=minf(2.,presenter.scale_factor+1./presenter.pixels)
+			MOUSE_BUTTON_WHEEL_DOWN: desired_zoom=maxf(1./presenter.pixels,presenter.scale_factor-1./presenter.pixels)
 		return
 	if not e is InputEventKey or not e.pressed or e.echo: return
 	var k=e.keycode
@@ -340,6 +352,9 @@ func _draw():
 				var first=(selection/24)*24
 				for i in range(first,mini(first+24,items.size())):
 					var s=items[i]
+					if s in World.GEAR:
+						var icon=presenter.textures["kit"+str(World.GEAR.find(s))]
+						draw_texture_rect(icon,Rect2(Vector2(560+380*((i-first)/12),161+31*(i%12)),(icon.get_size()*.5).round()),false)
 					if page=="craft": s+="     /     "+" + ".join(World.RECIPES[s])
 					label(270+380*((i-first)/12),183+31*(i%12),("›   " if i==selection else "    ")+s,GOLD if i==selection else WHITE,17)
 				label(270,582,"↑ ↓   Select     ENTER   Use / Take / Make     X   Store from bag near cache",MINT)
