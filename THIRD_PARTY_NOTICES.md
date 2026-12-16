@@ -2446,3 +2446,9 @@ License: bitstream-vera
  without prior written authorization from the Gnome Foundation or Bitstream
  Inc., respectively. For further information, contact: fonts at gnome dot
  org.
+
+## Local dialogue in Windows alpha 5
+
+Qwen Team, Qwen2.5-1.5B-Instruct-GGUF, unmodified Q4_K_M weights from https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9 distributed under Apache License 2.0. See dialogue/Qwen-license.txt.
+
+llama.cpp Windows CPU binaries from https://github.com/ggml-org/llama.cpp/releases/tag/b6500 distributed under the MIT license. See dialogue/llama-license.txt and included dependency notices.

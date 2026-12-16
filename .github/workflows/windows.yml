@@ -7,7 +7,41 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 20
     steps:
-      - name: Verify published model metadata
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: choco install nsis --version=3.11 -y --no-progress --allow-downgrade
+      - run: ./tools/bootstrap.ps1
+      - name: test
         run: |
-          $m=Invoke-RestMethod 'https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct-GGUF?blobs=true'
-          $m.siblings | Where-Object rfilename -match 'q4_k_m' | ForEach-Object { Write-Output "::notice::$($m.sha) $($m.cardData.license) $($_.rfilename) $($_.lfs.sha256)" }
+          try { ./tools/test.ps1 2>&1 | Tee-Object -Variable output }
+          catch {
+            Write-Output "::error::$($_.Exception.Message)"
+            $output | Select-Object -Last 4 | ForEach-Object { Write-Output "::error::$_" }
+            throw
+          }
+      - name: package
+        run: |
+          try { ./tools/package.ps1 2>&1 | Tee-Object -Variable output }
+          catch {
+            Write-Output "::error::$($_.Exception.Message)"
+            $output | Select-Object -Last 4 | ForEach-Object { Write-Output "::error::$_" }
+            throw
+          }
+      - name: smoke
+        run: |
+          try { ./tools/smoke.ps1 2>&1 | Tee-Object -Variable output }
+          catch {
+            Write-Output "::error::$($_.Exception.Message)"
+            $output | Select-Object -Last 4 | ForEach-Object { Write-Output "::error::$_" }
+            throw
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: windows-alpha
+          compression-level: 0
+          path: |
+            dist/*.zip
+            dist/OutbreakSetup.exe
+            dist/SHA256SUMS.txt
+          retention-days: 1

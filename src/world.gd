@@ -379,7 +379,10 @@ func step(direction=Vector2.ZERO):
 		offer=-1
 		message="Conversation interrupted."
 
+var open_question=false
+
 func talk(text:String) -> String:
+	open_question=false
 	if focus<1 or focus>=actors.size() or text.length()>240: return ""
 	var a=actors[focus]
 	if a.z or a.hp<=0 or a.pos.distance_to(p.pos)>3 or not clear(p.pos,a.pos): return ""
@@ -402,7 +405,9 @@ func talk(text:String) -> String:
 		a.holding=false
 		a.until=0
 		return "Okay. I'll give you space."
-	if "no" in words or "dont" in words or "not" in words or "never" in words: return "All right. I won't."
+	if "no" in words or "dont" in words or "not" in words or "never" in words: return conversation(a,q)
+	if q.begins_with("why ") or q.begins_with("what if ") or q.begins_with("tell me more") or q.begins_with("do you think") or q.begins_with("i feel") or q.begins_with("i miss"):
+		return conversation(a,q)
 	if "what are you doing" in q or "plan" in words or "where are you going" in q or "up to" in q:
 		return "I'm "+a.get("activity","keeping an eye on things")+"."
 	if "following" in words: return "I'm with you." if a.follow else "I'm making my own way."
@@ -467,9 +472,19 @@ func talk(text:String) -> String:
 	if "sorry" in words: return "Just keep your voice down."
 	if q in ["yes","no"]: return "Were you asking about a trade? Say 'trade' to make an offer."
 	if "help" in words: return "Ask me to follow, wait or patrol. I can also trade water for beans."
-	var hints=["Ask what I'm doing.","Try asking about my job.","Ask about supplies or trading.","Ask me to patrol or wait."]
-	a.hint=(a.get("hint",a.id)+1)%hints.size()
-	return "I didn't understand “"+q.left(42)+"”. "+hints[a.hint]
+	return conversation(a,q)
+
+func conversation(a,q):
+	open_question=true
+	if "lonely" in q or "loneliness" in q or "miss" in q: return "I miss the sound of people going about their day. Who do you miss most?"
+	if "family" in q or "parents" in q: return "I haven't heard from my family since the phones went quiet."
+	if "sleep" in q or "rest" in q: return "I'd rest indoors. Check the door before you settle down."
+	if "tomorrow" in q or "future" in q: return "I'd like to get through tonight first. Then we can look for more supplies."
+	if "rain" in q or "weather" in q: return "It's raining. Listen to the roof." if tick/1800%3==1 else "It's dry right now."
+	if "why" in q and a.follow: return "I trust you enough to stick together."
+	var responses=["What's on your mind?","What makes you say that?","Tell me a little more.","How do you feel about it?"]
+	a.hint=(a.get("hint",a.id)+1)%responses.size()
+	return responses[a.hint]
 
 func save(path:String) -> bool:
 	# A marker takes precedence even if replacing the large world file fails.

@@ -1,6 +1,6 @@
 Unicode true
 RequestExecutionLevel user
-Name "OUTBREAKHACK ULTIMATE 0.1.0-alpha.4"
+Name "OUTBREAKHACK ULTIMATE 0.1.0-alpha.5"
 OutFile "..\dist\OutbreakSetup.exe"
 InstallDir "$LOCALAPPDATA\Programs\OutbreakhackUltimate"
 SetCompressor zlib
@@ -30,10 +30,15 @@ Section "Game (offline)" SEC_GAME
   File "..\dist\Outbreak.exe"
   File "..\dist\Outbreak.pck"
   File "..\THIRD_PARTY_NOTICES.md"
+  SetOutPath "$INSTDIR\dialogue"
+  SetCompress off
+  File "..\dist\dialogue\*"
+  SetCompress auto
+  SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\OUTBREAKHACK ULTIMATE.lnk" "$INSTDIR\Outbreak.exe"
   WriteRegStr HKCU "${AppKey}" "DisplayName" "OUTBREAKHACK ULTIMATE"
-  WriteRegStr HKCU "${AppKey}" "DisplayVersion" "0.1.0-alpha.4"
+  WriteRegStr HKCU "${AppKey}" "DisplayVersion" "0.1.0-alpha.5"
   WriteRegStr HKCU "${AppKey}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
 Section /o "Desktop shortcut"
@@ -44,6 +49,11 @@ Section "Uninstall"
   Delete "$INSTDIR\Outbreak.exe"
   Delete "$INSTDIR\Outbreak.pck"
   Delete "$INSTDIR\THIRD_PARTY_NOTICES.md"
+  Delete "$INSTDIR\dialogue\model.gguf"
+  Delete "$INSTDIR\dialogue\llama-server.exe"
+  Delete "$INSTDIR\dialogue\*.dll"
+  Delete "$INSTDIR\dialogue\*license*"
+  RMDir "$INSTDIR\dialogue"
   Delete "$INSTDIR\Uninstall.exe"
   Delete "$SMPROGRAMS\OUTBREAKHACK ULTIMATE.lnk"
   Delete "$DESKTOP\OUTBREAKHACK ULTIMATE.lnk"

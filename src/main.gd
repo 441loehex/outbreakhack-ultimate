@@ -14,9 +14,15 @@ var can_resume=false
 var timer=0
 var error=""
 var capture=false
+var brain=preload("res://src/dialogue.gd").new()
+var fallback=""
+var pending_actor=-1
+var source="Offline"
 var speaker=AudioStreamPlayer.new()
 
 func _ready():
+	add_child(brain)
+	brain.answered.connect(receive_line)
 	add_child(presenter)
 	preferences(false)
 	Engine.max_fps=60
@@ -35,6 +41,12 @@ func _ready():
 		w.start(2023,0)
 	get_tree().auto_accept_quit=false
 	capture="--capture" in OS.get_cmdline_user_args()
+	if OS.has_feature("windows") and not OS.has_feature("editor") and not capture:
+		if DisplayServer.get_name()!="headless" or "--dialogue-test" in OS.get_cmdline_user_args():
+			brain.boot(OS.get_executable_path().get_base_dir().path_join("dialogue"))
+	if "--dialogue-test" in OS.get_cmdline_user_args():
+		dialogue_test()
+		return
 	if capture:
 		w=World.new()
 		w.start(2023,0)
@@ -185,7 +197,36 @@ func _process(dt):
 	landscape()
 	queue_redraw()
 
+func finish_turn(a,line):
+	reply=line
+	if not a.has("chat"): a.chat=[]
+	a.chat.append([last_question,line])
+	if a.chat.size()>3: a.chat.pop_front()
+
+func receive_line(line):
+	if page!="talk" or w.focus!=pending_actor or pending_actor<1: return
+	source="Local AI" if line!="" else "Offline rules"
+	finish_turn(w.actors[pending_actor],line if line!="" else fallback)
+	pending_actor=-1
+
+func dialogue_test():
+	set_process(false)
+	w=World.new()
+	w.start(2023,0)
+	w.focus=1
+	page="talk"
+	for prompt in ["I miss my dog Milo. How do you handle loneliness?","What was my dog's name?"]:
+		submit(prompt)
+		while pending_actor>=0: await get_tree().process_frame
+		print("Dialogue test ",source," ",reply)
+		if source!="Local AI" or reply.is_empty():
+			get_tree().quit(1)
+			return
+	get_tree().quit()
+
 func close_panel():
+	brain.cancel()
+	pending_actor=-1
 	w.focus=-1
 	w.offer=-1
 	field.hide()
@@ -200,9 +241,21 @@ func submit(s):
 		w.message="Walk toward the gold trunk. E to search. H for controls."
 		persist()
 	elif page=="talk":
+		if s.strip_edges().is_empty() or w.focus<1: return
+		brain.cancel()
+		pending_actor=-1
 		last_question=s.strip_edges()
-		reply=w.talk(s)
+		fallback=w.talk(s)
 		field.clear()
+		var a=w.actors[w.focus]
+		if w.open_question and brain.alive():
+			pending_actor=w.focus
+			source="Local AI"
+			reply=a.title+" is thinking..."
+			brain.ask(brain.messages(w,a,last_question))
+		else:
+			source="Offline rules"
+			finish_turn(a,fallback)
 
 func interact():
 	var local=w.p.pos-Vector2(w.block(w.p.pos)*16)
@@ -298,6 +351,7 @@ func _input(e):
 			else:
 				w.focus=a.id
 				page="talk"
+				source="Local AI" if brain.alive() else "Offline rules"
 				last_question=""
 				reply="I'm "+a.title+". I'm "+a.get("activity","keeping watch")+". What do you need?"
 				field.placeholder_text="Ask about work, trade or health. Try “wait here”, “patrol” or “follow me”."
@@ -334,7 +388,7 @@ func _draw():
 		if page=="talk":
 			panel(43,440,1150,219)
 			if last_question!="": draw_string(font,Vector2(69,513),"You    /    "+last_question,HORIZONTAL_ALIGNMENT_LEFT,1050,16,Color(GOLD))
-			label(69,475,w.actors[w.focus].title+"    •    LIVE    /    Offline rules    /    Enter to send    /    Esc to leave",MINT,19)
+			label(69,475,w.actors[w.focus].title+"    •    LIVE    /    "+source+"    /    Enter to send    /    Esc to leave",MINT,19)
 			draw_multiline_string(font,Vector2(69,555),reply,HORIZONTAL_ALIGNMENT_LEFT,1050,17,2,Color(WHITE))
 		elif page!="play":
 			panel(235,95,810,520)
