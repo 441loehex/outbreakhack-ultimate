@@ -1,6 +1,6 @@
 Unicode true
 RequestExecutionLevel user
-Name "OUTBREAKHACK ULTIMATE 0.1.0-alpha.5"
+Name "OUTBREAKHACK ULTIMATE 0.1.0-alpha.6"
 OutFile "..\dist\OutbreakSetup.exe"
 InstallDir "$LOCALAPPDATA\Programs\OutbreakhackUltimate"
 SetCompressor zlib
@@ -38,7 +38,7 @@ Section "Game (offline)" SEC_GAME
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\OUTBREAKHACK ULTIMATE.lnk" "$INSTDIR\Outbreak.exe"
   WriteRegStr HKCU "${AppKey}" "DisplayName" "OUTBREAKHACK ULTIMATE"
-  WriteRegStr HKCU "${AppKey}" "DisplayVersion" "0.1.0-alpha.5"
+  WriteRegStr HKCU "${AppKey}" "DisplayVersion" "0.1.0-alpha.6"
   WriteRegStr HKCU "${AppKey}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 SectionEnd
 Section /o "Desktop shortcut"

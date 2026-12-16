@@ -1,6 +1,6 @@
 # OUTBREAKHACK ULTIMATE
 
-An experimental single-player survival game set in Briar Falls, Ohio, in 2023. Windows x64 alpha 0.1.0-alpha.5. No subscription, account or network is required to play. Windows packages include local English dialogue using Qwen2.5 1.5B Instruct. Direct requests use simulation rules. See [dialogue details](docs/DIALOGUE.md).
+An experimental single-player survival game set in Briar Falls, Ohio, in 2023. Windows x64 alpha 0.1.0-alpha.6. No subscription, account or network is required to play. Windows packages include local English dialogue using Qwen2.5 1.5B Instruct. Direct requests use simulation rules. See [dialogue details](docs/DIALOGUE.md).
 
 ![Briar Falls encounter](evidence/fidelity/scenes/encounter.png)
 
