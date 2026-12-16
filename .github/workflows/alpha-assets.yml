@@ -18,11 +18,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49914774683" | jq -e '.conclusion=="success" and .head_sha=="2bd96841a2efeaea0522763acdc4ed4019222481"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49915709401" | jq -e '.conclusion=="success" and .head_sha=="2bd96841a2efeaea0522763acdc4ed4019222481"'
           gh api "repos/$GITHUB_REPOSITORY/releases/485513496" | jq -e '.draft and .prerelease and .tag_name=="v0.1.0-alpha.5" and .target_commitish=="2bd96841a2efeaea0522763acdc4ed4019222481"'
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          run-id: 49914774683
+          run-id: 49915709401
           github-token: ${{ github.token }}
           name: windows-alpha
           path: dist

@@ -116,4 +116,6 @@ The [Windows build](https://github.com/441loehex/outbreakhack-ultimate/actions/r
 
 ### Recall review
 
-The intermediate model output contained the correct name but claimed ownership of the player's dog and added a spurious movie reference. That draft was withheld. The revised test in the [follow-up build](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49914774683) requires the answer to equal the recalled name after punctuation normalization. The additional tests check missing and over-elaborate names. This is a regression case, not a general language evaluation.
+The intermediate model output contained the correct name but claimed ownership of the player's dog and added a spurious movie reference. That draft was withheld. The revised test in the [follow-up build](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49915709401) requires the answer to equal the recalled name after punctuation normalization. The additional tests check missing and over-elaborate names. This is a regression case, not a general language evaluation.
+
+The replacement Windows runner completed the installed test at 2bd96841a2efeaea0522763acdc4ed4019222481. The first generated answer was “It's tough being alone sometimes, but I try to stay busy and find ways to connect with others. Sometimes just talking helps ease the loneliness.” The second answer displayed “Milo.” The earlier runner stalled during packaging.
