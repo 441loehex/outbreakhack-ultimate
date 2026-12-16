@@ -66,11 +66,14 @@ func hud_view(page):
 	elif local.distance_to(Vector2(7.5,11.5))<=2:
 		var l=w.lots[w.block(a.pos)]
 		nearby.append("E   "+("Break brace" if l.brace else ("Close door" if l.open else "Open door")))
+	var speaker=null
 	for id in presenter.visible_ids:
 		var other=w.actors[id]
 		if id!=0 and not other.z and other.hp>0 and other.pos.distance_to(a.pos)<=3:
-			nearby.append("T   Talk")
-			break
+			if speaker==null or other.pos.distance_squared_to(a.pos)<speaker.pos.distance_squared_to(a.pos):
+				speaker=other
+	if speaker!=null:
+		nearby.append("T   Talk to "+speaker.title+"   /   "+speaker.get("activity","nearby"))
 	if not nearby.is_empty():
 		var note="      /      ".join(nearby)
 		var width=font.get_string_size(note,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x+44

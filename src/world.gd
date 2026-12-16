@@ -251,9 +251,12 @@ func closest(a,z:bool,r:float):
 func think(a):
 	var foe=closest(a,not a.z,7.5 if daylight() else 5.0)
 	if foe!=null:
+		a.activity="watching the infected"
 		a.goal=foe.pos
 		a.until=tick+90
-		if not a.z and (a.nerve<30 or a.hp<30): a.goal=a.pos+(a.pos-foe.pos).normalized()*6
+		if not a.z and (a.nerve<30 or a.hp<30):
+			a.activity="getting away"
+			a.goal=a.pos+(a.pos-foe.pos).normalized()*6
 		if a.pos.distance_to(foe.pos)<(1.05 if a.z else 1.8):
 			act(a,"strike","",foe)
 		return
@@ -265,6 +268,9 @@ func think(a):
 				a.until=tick+100
 				return
 	else:
+		if a.id==focus:
+			a.goal=a.pos
+			return
 		if a.gear=="":
 			for i in a.bag:
 				if i in GEAR: act(a,"use",i); break
@@ -272,8 +278,12 @@ func think(a):
 			if (a.bleed and i in MED) or (a.food<55 and i in FOOD) or (a.water<55 and i in DRINK):
 				act(a,"use",i)
 				return
-		if a.id==focus: a.goal=a.pos; return
+		if a.get("holding",false):
+			a.activity="standing watch here"
+			a.goal=a.pos
+			return
 		if a.follow:
+			a.activity="following you"
 			a.goal=p.pos if a.pos.distance_to(p.pos)>1.6 else a.pos
 			return
 		if a.water<55 and "Beans" in a.bag:
@@ -281,16 +291,42 @@ func think(a):
 			if friend!=null and friend!=p and friend.food<60 and act(a,"trade","",friend): return
 		var b=block(a.pos)
 		var l=lot(b)
-		if l.stash.size()>0 and a.bag.size()<capacity(a) and (a.food<60 or a.water<60 or a.bag.size()<6):
-			a.goal=Vector2(b*16)+Vector2(6.5,8.5)
-			if a.pos.distance_to(a.goal)<1.9: act(a,"loot",l.stash[0])
+		var home=Vector2(b*16)
+		var hungry=a.food<60
+		var thirsty=a.water<60
+		var wanted=""
+		if a.bag.size()<capacity(a):
+			for item in l.stash:
+				if (hungry and item in FOOD) or (thirsty and item in DRINK):
+					wanted=item
+					break
+				if not hungry and not thirsty and a.bag.size()<6 and not a.get("patrol",false):
+					wanted=item
+					break
+		if wanted!="":
+			a.activity="checking the supply trunk"
+			a.goal=home+Vector2(6.5,8.5)
+			if a.pos.distance_to(a.goal)<1.9 and act(a,"loot",wanted):
+				a.until=0
 			return
-		if a.water<60 or a.food<60:
+		if hungry or thirsty:
 			if a.until<=tick or block(a.goal)==b:
-				a.goal=Vector2(b*16)+Vector2(7.5,12.5)+Vector2([Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT,Vector2.UP][roll(a.id,tick)%4])*16
+				a.goal=home+Vector2(7.5,12.5)+Vector2([Vector2.RIGHT,Vector2.DOWN,Vector2.LEFT,Vector2.UP][roll(a.id,tick)%4])*16
 				a.until=tick+240
+			a.activity="looking for water" if thirsty else "looking for food"
 			return
-		if a.id==1 and tick<1000: a.goal=a.pos; return
+		if inside(a.pos):
+			# Short inspection stops keep survivors accessible without opening a safe house.
+			if tick>=a.until or not inside(a.goal):
+				var stops=[Vector2(7.5,10.4),Vector2(10.8,8),Vector2(7,5),Vector2(4.6,7),Vector2(6.5,9)]
+				var labels=["watching the entrance","checking the shelves","checking the back windows","watching the street","counting supplies"]
+				var index=a.get("stop",a.id%5)
+				a.stop=(index+1)%5
+				a.goal=home+stops[index]
+				a.activity=labels[index]
+				a.until=tick+65+roll(a.id,tick)%26
+			return
+		a.activity="patrolling the block"
 	if tick>=a.until:
 		a.goal=a.pos+Vector2.from_angle(roll(a.id,tick)%628*0.01)*5
 		a.until=tick+160
@@ -346,36 +382,94 @@ func step(direction=Vector2.ZERO):
 func talk(text:String) -> String:
 	if focus<1 or focus>=actors.size() or text.length()>240: return ""
 	var a=actors[focus]
-	var q=text.to_lower().strip_edges()
-	if q!="yes" or tick>offer_until: offer=-1
-	if "don't follow" in q or "stop following" in q or "do not follow" in q:
-		a.follow=false
-		return "Okay. I'll give you space."
-	if "don't" in q or "do not" in q or "never" in q: return "All right. I won't."
 	if a.z or a.hp<=0 or a.pos.distance_to(p.pos)>3 or not clear(p.pos,a.pos): return ""
-	if "ignore" in q or "forget" in q or "already gave" in q: return "I'm not buying that."
-	if "trade" in q or "give" in q or "swap" in q:
-		if a.trust<1 or "Water" not in a.bag: return "I can't spare anything."
+	var q=text.to_lower().strip_edges().replace("’","'").replace("'","")
+	for mark in ["?",".",",","!","-",":","\n"]:
+		q=q.replace(mark," ")
+	q=" ".join(q.split(" ",false))
+	if q.is_empty(): return "What did you want to ask?"
+	var words=q.split(" ")
+	var pending=offer==a.id and tick<=offer_until
+	if not pending or q!="yes": offer=-1
+	if q=="yes" and pending:
+		if act(p,"trade","",a): return "Deal."
+		offer=-1
+		return "We need beans, water and a little less distance between us."
+	if q in ["no","no thanks","cancel"] and pending: return "All right. No trade."
+	if "ignore" in words or "forget" in words or "already gave" in q: return "I'm not buying that."
+	if "dont follow" in q or "stop following" in q or "do not follow" in q or q in ["leave me alone","go away","stop"]:
+		a.follow=false
+		a.holding=false
+		a.until=0
+		return "Okay. I'll give you space."
+	if "no" in words or "dont" in words or "not" in words or "never" in words: return "All right. I won't."
+	if "what are you doing" in q or "plan" in words or "where are you going" in q or "up to" in q:
+		return "I'm "+a.get("activity","keeping an eye on things")+"."
+	if "following" in words: return "I'm with you." if a.follow else "I'm making my own way."
+	if "wait" in words or "stay" in words or "hold position" in q:
+		a.follow=false
+		a.holding=true
+		a.activity="standing watch here"
+		record(a,"agreed to stand watch")
+		return "I'll stay here unless there's danger. Say 'patrol' when I can move."
+	if "patrol" in words or "keep watch" in q or "check the windows" in q:
+		a.holding=false
+		a.follow=false
+		a.patrol=true
+		a.stop=2
+		a.until=0
+		a.activity="on patrol"
+		record(a,"agreed to patrol")
+		return "I'll make the rounds when we're done talking."
+	if "trade" in words or "give" in words or "swap" in words or "barter" in words:
+		if a.trust<1: return "I don't know you yet. Ask me about my work."
+		if "Water" not in a.bag: return "I have no water left to trade."
 		offer=a.id
 		offer_until=tick+300
 		return "Your beans for my water? Type yes to trade."
-	if q.strip_edges()=="yes" and offer==a.id:
-		return "Deal." if act(p,"trade","",a) else "We don't have the goods."
-	if "stay" in q or "leave" in q:
-		a.follow=false
-		return "All right. I'll go my own way."
-	if "follow" in q or "come with" in q or "join" in q:
-		if a.trust<2: return "I barely know you. Try trading first."
+	if "follow" in words or "come with" in q or "join" in words or "team up" in q or "come along" in q:
+		if a.trust<2: return "I barely know you. Ask about my work or try a trade."
 		a.follow=true
+		a.holding=false
+		a.patrol=false
+		a.activity="following you"
 		record(a,"promised to follow you")
 		return "I'll try to keep up. If it gets ugly, I might run."
-	if "sorry" in q: return "Just keep your voice down."
-	if "bit" in q or "hurt" in q: return "Something bit me." if a.bite>=0 else ("I'm bleeding." if a.bleed else "I think I'm okay.")
-	if "remember" in q or "happen" in q or "promise" in q: return "Last thing I remember: I "+a.mem.back()[1]+"." if a.mem else "It's all a blur."
-	if "where" in q or "clinic" in q: return "We're near the "+place(block(a.pos)).to_lower()+". I can't vouch for the next block."
-	if "name" in q or "hello" in q or q=="hi": return "I'm "+a.title+". You alone?"
-	if "work" in q or "before" in q or "yesterday" in q or "job" in q: return a.job
-	return ["Couldn't tell you. Need supplies?","I don't know. Are you looking for company?","Sorry, I lost the thread. Ask me about work sometime."][a.nerve%3]
+	if "work" in words or "before" in words or "yesterday" in words or "job" in words or "living" in words or "occupation" in words:
+		if not a.get("introduced",false):
+			a.introduced=true
+			a.trust+=1
+		return a.job
+	if "hurt" in words or "bit" in words or "bitten" in words or "injured" in words or "infected" in words or "health" in words or "how are you" in q or "how you doing" in q or "okay" in words:
+		if a.bite>=0: return "Something bit me. I don't have long."
+		if a.bleed: return "I'm bleeding. I need a dressing."
+		if a.hp<100: return "I'm hurt, but I'm still standing."
+		return "I'm okay. Just thirsty." if a.water<60 else "No bites or injuries. I'm "+a.get("activity","keeping watch")+"."
+	if "remember" in words or "happened" in words or "promise" in words or "last time" in q:
+		return "Last thing I remember: I "+a.mem.back()[1]+"." if a.mem else "I can't piece it together yet."
+	if "clinic" in words or "hospital" in words:
+		var b=block(a.pos)
+		if place(b)=="Clinic": return "This is the clinic. Check the gold trunk."
+		if b.y==0 and b.x in [0,1]: return "The clinic is two blocks east, past the inn." if b.x==0 else "The clinic is one block east."
+		return "I don't know a route to a clinic from here."
+	if "where" in words or "town" in words: return "Briar Falls. We're by the "+place(block(a.pos)).to_lower()+"."
+	if "danger" in words or "zombies" in words or "safe" in words or "roads" in words:
+		return "I can see one of the infected. Be careful." if closest(a,true,7.5)!=null else "I can't see any infected nearby. I can't speak for the next block."
+	if "hungry" in words or "thirsty" in words or "need" in words or "food" in words or "supplies" in words or "water" in words or "carrying" in words:
+		if a.water<60: return "I'm looking for something to drink."
+		if a.food<60: return "I need food. Have you checked the trunk?"
+		return "I've got %d water and %d cans of beans. Ask me to trade."%[a.bag.count("Water"),a.bag.count("Beans")]
+	if "scared" in words or "afraid" in words: return "Terrified. I'll run if they get close." if a.nerve<30 else "Of course. Keeping busy helps."
+	if "trust" in words: return "I'd follow you." if a.trust>=2 else "I'm still getting to know you."
+	if "name" in words or "who are you" in q or "hello" in words or "hey" in words or "hi" in words:
+		return "I'm "+a.title+". "+a.job
+	if "thanks" in words or "thank" in words: return "Take care of yourself."
+	if "sorry" in words: return "Just keep your voice down."
+	if q in ["yes","no"]: return "Were you asking about a trade? Say 'trade' to make an offer."
+	if "help" in words: return "Ask me to follow, wait or patrol. I can also trade water for beans."
+	var hints=["Ask what I'm doing.","Try asking about my job.","Ask about supplies or trading.","Ask me to patrol or wait."]
+	a.hint=(a.get("hint",a.id)+1)%hints.size()
+	return "I didn't understand “"+q.left(42)+"”. "+hints[a.hint]
 
 func save(path:String) -> bool:
 	# A marker takes precedence even if replacing the large world file fails.

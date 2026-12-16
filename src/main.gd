@@ -8,6 +8,7 @@ var field=LineEdit.new()
 var selection=0
 var acc=0.0
 var reply=""
+var last_question=""
 var sound=true
 var can_resume=false
 var timer=0
@@ -24,6 +25,7 @@ func _ready():
 	field.position=Vector2(70,600)
 	field.size=Vector2(850,42)
 	field.max_length=240
+	field.keep_editing_on_text_submit=true
 	field.hide()
 	field.text_submitted.connect(submit)
 	w=World.new()
@@ -198,6 +200,7 @@ func submit(s):
 		w.message="Walk toward the gold trunk. E to search. H for controls."
 		persist()
 	elif page=="talk":
+		last_question=s.strip_edges()
 		reply=w.talk(s)
 		field.clear()
 
@@ -295,8 +298,9 @@ func _input(e):
 			else:
 				w.focus=a.id
 				page="talk"
-				reply="I'm listening."
-				field.placeholder_text="Ask about work, trade, injuries or following you..."
+				last_question=""
+				reply="I'm "+a.title+". I'm "+a.get("activity","keeping watch")+". What do you need?"
+				field.placeholder_text="Ask about work, trade or health. Try “wait here”, “patrol” or “follow me”."
 				field.clear()
 				field.show()
 				field.grab_focus.call_deferred()
@@ -328,8 +332,9 @@ func _draw():
 		var a=w.p
 		if hud and page in ["play","talk"]: hud_view(page)
 		if page=="talk":
-			panel(43,482,1150,177)
-			label(69,517,w.actors[w.focus].title+"    •    LIVE    /    Offline rules    /    ESC leave",MINT,19)
+			panel(43,440,1150,219)
+			if last_question!="": draw_string(font,Vector2(69,513),"You    /    "+last_question,HORIZONTAL_ALIGNMENT_LEFT,1050,16,Color(GOLD))
+			label(69,475,w.actors[w.focus].title+"    •    LIVE    /    Offline rules    /    Enter to send    /    Esc to leave",MINT,19)
 			draw_multiline_string(font,Vector2(69,555),reply,HORIZONTAL_ALIGNMENT_LEFT,1050,17,2,Color(WHITE))
 		elif page!="play":
 			panel(235,95,810,520)
