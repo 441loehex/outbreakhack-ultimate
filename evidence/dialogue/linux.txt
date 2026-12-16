@@ -25,3 +25,8 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 minutes=180 humans alive including player=26 turned=7 events=583 records=133 player dead=false
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+people/infected [32, 100] ticks=400 p50/p95/p99 us=582/1227/1916 peak engine bytes=31575759
+people/infected [50, 200] ticks=400 p50/p95/p99 us=1591/2689/3229 peak engine bytes=31575759
+people/infected [100, 500] ticks=400 p50/p95/p99 us=6050/9173/11656 peak engine bytes=31575759
