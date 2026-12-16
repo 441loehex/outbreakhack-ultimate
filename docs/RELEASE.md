@@ -1,11 +1,12 @@
-# Briar Falls · Art alpha 3
+# Briar Falls · Conversations and survivor routines · Alpha 4
 
-Windows x64, offline, unsigned. Download OutbreakSetup.exe for a per-user installation or extract Portable.zip into its own folder. Verify either against SHA256SUMS.txt. Close the game before updating. SmartScreen may warn about an unsigned application.
+Close the game and run OutbreakSetup.exe to update on Windows x64. The installer is unsigned. Portable users can extract Portable.zip into a fresh folder. Verify downloads against SHA256SUMS.txt. Press C at the title to continue a living save. Starting a new world replaces it.
 
-This build replaces the live glyph atlas with original, native-size ink illustrations. It adds articulated figures and held items, separate porches and roofs, indoor lighting tied to the lamp, and cutaways around visible people. Use the wheel for whole-pixel zoom steps. The nearest available scale depends on the window size.
+- Press T near a survivor. Enter sends each line and keeps the text field ready. Your last question stays visible above the reply. Esc ends the conversation.
+- Try “What's your name?”, “What do you do for a living?”, “What are you doing?”, “Are you hurt?” or “What are you carrying?” Responses use that survivor's circumstances. Unrecognized phrases receive clarification suggestions.
+- Try “Wait here”, “Patrol”, “Follow me” or “Stop following”. Finish the conversation to see movement. Trust affects cooperation. Asking about work builds rapport once. “Trade” and then “Yes” exchanges your beans for their water if available.
+- Survivors check supplies, windows and entrances. The nearby talk prompt shows the survivor's name and current activity. Danger can interrupt a conversation or an order.
 
-Press C at the title to continue a living save. Starting a new world replaces it. Use WASD to walk, E to interact, T to talk, I for inventory and H for help. Dialogue still uses offline rules. The simulation, saves and death markers are unchanged. To roll back, close the game and use the alpha 2 portable package in a separate folder. Versions share the same user data.
+Dialogue runs offline with rules and a limited vocabulary. It cannot answer arbitrary questions. The save format and death markers are unchanged. Retain the previous portable build for rollback.
 
-Repeated floor plans, abrupt foreground cuts, simple gestures and occasional overlap remain. No physical Intel laptop or Windows desktop DPI test was available. This is a prerelease.
-
-[Windows build and smoke test](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49906619264) · [Native frames and motion](https://github.com/441loehex/outbreakhack-ultimate/tree/main/evidence/fidelity)
+[Windows checks](https://github.com/441loehex/outbreakhack-ultimate/actions/runs/49911261228)

@@ -97,3 +97,13 @@ The [one-run harness](../evidence/fidelity/profiles/once.gd) uses tests/frames.g
 | Alpha 3 | 3034 | 19.03 | 26.23 | 34.06 | 25.32 | 72 | 41,990,010 |
 
 Engine memory excludes driver texture allocations. The larger native sheets increase texture storage. No claim of locked 60 FPS or user acceptance.
+
+## NPC alpha 4
+
+Commit e6d4a9af25c80a87077853af98644b5b67a6bc82. The conversation test injects Godot key presses and releases through the viewport, including consecutive Enter submissions. It checks the input text, retained focus, answers, two unrecognized prompts, wait and patrol commands. In each of three fresh starts at seed 2023 the first survivor covered approximately 17.43 simulation units in 300 ticks, including a trunk visit and four inspection duties. The first three-hour endurance run retained 133 actor records with 26 living humans and seven conversions.
+
+[Linux suite](../evidence/npc/linux.txt) · [Conversation panel](../evidence/npc/conversation.png) · [Save check](../evidence/npc/compatibility.txt)
+
+The panel was captured after the second submitted question under Xvfb with Mesa llvmpipe. A separate disposable test loaded the world script from 25a8951, saved at tick 80, loaded through the new world script, checked all actors for equality and ran 250 additional ticks. The release installer smoke test exercises a clean install and same-version replacement on Windows. The save test runs separately under Linux.
+
+The parser recognizes English phrases. It can miss paraphrases or misread mixed requests. NPC activities describe navigation goals. Window and shelf inspections have no separate interaction animation. Trading, inventory use, looting and movement use world actions.

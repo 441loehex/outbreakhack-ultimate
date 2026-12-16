@@ -1,6 +1,6 @@
 # OUTBREAKHACK ULTIMATE
 
-An experimental single-player survival game set in Briar Falls, Ohio, in 2023. Windows x64 alpha 0.1.0-alpha.3. No subscription, account or network is required to play. Dialogue uses English rules only. No language model is included.
+An experimental single-player survival game set in Briar Falls, Ohio, in 2023. Windows x64 alpha 0.1.0-alpha.4. No subscription, account or network is required to play. Dialogue uses English rules only. No language model is included.
 
 ![Briar Falls encounter](evidence/fidelity/scenes/encounter.png)
 
@@ -12,7 +12,7 @@ Get the [prerelease assets](https://github.com/441loehex/outbreakhack-ultimate/r
 
 Press 1 for home, 2 for the motor inn or 3 for the clinic. Enter a number or leave the field blank for seed 2023. **Starting replaces the previous world. Death ends it.** Press C at the title to continue a living save.
 
-Walk northwest toward the gold trunk, press E, select supplies with the arrows and take them with Enter. Press Esc to return. Approach the nearby survivor and press T. Try “What was your job?”, “Trade?”, “Yes” or “Come with me.” Conversation runs in real time. Trust affects cooperation. Move southwest toward the amber door, open it with E and explore. Noise carries.
+Walk northwest toward the gold trunk, press E, select supplies with the arrows and take them with Enter. Press Esc to return. Approach the nearby survivor and press T. Press Enter after each message and Esc to finish. Try “What are you doing?”, “Wait here” or “Patrol”. Survivors pause to talk and resume their duties when you leave. Try “What was your job?”, “Trade?”, “Yes” or “Come with me.” Conversation runs in real time. Trust affects cooperation. Move southwest toward the amber door, open it with E and explore. Noise carries.
 
 | Keys | Action |
 | --- | --- |

@@ -18,11 +18,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49906619264" | jq -e '.conclusion=="success" and .head_sha=="e7a2f56dc488f014f5ddac243935b3c05ef21bbe"'
-          gh api "repos/$GITHUB_REPOSITORY/releases/485471454" | jq -e '.draft and .prerelease and .tag_name=="v0.1.0-alpha.3" and .target_commitish=="e7a2f56dc488f014f5ddac243935b3c05ef21bbe"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/49911261228" | jq -e '.conclusion=="success" and .head_sha=="e6d4a9af25c80a87077853af98644b5b67a6bc82"'
+          gh api "repos/$GITHUB_REPOSITORY/releases/485496900" | jq -e '.draft and .prerelease and .tag_name=="v0.1.0-alpha.4" and .target_commitish=="e6d4a9af25c80a87077853af98644b5b67a6bc82"'
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          run-id: 49906619264
+          run-id: 49911261228
           github-token: ${{ github.token }}
           name: windows-alpha
           path: dist
@@ -35,8 +35,8 @@ jobs:
           tr -d '\r' < SHA256SUMS.txt > checksums
           sha256sum --check checksums
           unzip -t Portable.zip
-          gh release upload v0.1.0-alpha.3 Portable.zip OutbreakSetup.exe SHA256SUMS.txt ../THIRD_PARTY_NOTICES.md ../evidence/fidelity/scenes/{street,encounter,night}.png
+          gh release upload v0.1.0-alpha.4 Portable.zip OutbreakSetup.exe SHA256SUMS.txt ../THIRD_PARTY_NOTICES.md ../evidence/npc/conversation.png
           mkdir confirm
-          gh release download v0.1.0-alpha.3 -D confirm
+          gh release download v0.1.0-alpha.4 -D confirm
           cd confirm
           sha256sum --check ../checksums
