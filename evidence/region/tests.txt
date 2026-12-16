@@ -1,0 +1,35 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1720 checks, 0 failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+12 regional seeds, 5–7 villages, failures 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Playable input path: passed
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+32 fallback prompts plus offscreen trade, interruption and revisits. Failures: 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Start 0 distance 17.4285946376622 activities ["", "checking the supply trunk", "checking the shelves", "checking the back windows", "watching the street", "counting supplies"]
+Start 1 distance 17.4285923428833 activities ["", "checking the supply trunk", "checking the shelves", "checking the back windows", "watching the street", "counting supplies"]
+Start 2 distance 17.4285835884511 activities ["", "checking the supply trunk", "checking the shelves", "checking the back windows", "watching the street", "counting supplies"]
+Conversation and activity failures 0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Model routing, speaker isolation, response parsing, commands and confirmation passed: true
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+3184 visual checks, 0 failures
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+89 plates preserved exact RGBA and 672 hand positions checked
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+minutes=180 humans alive including player=33 turned=0 events=287 records=133 player dead=false
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+people/infected [32, 100] ticks=400 p50/p95/p99 us=569/1874/3890 peak engine bytes=32462815
+people/infected [50, 200] ticks=400 p50/p95/p99 us=1780/3676/5391 peak engine bytes=32462815
+people/infected [100, 500] ticks=400 p50/p95/p99 us=6698/10656/13662 peak engine bytes=32462815

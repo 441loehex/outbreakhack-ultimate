@@ -1,5 +1,8 @@
 extends RefCounted
 
+const Region=preload("res://src/map/region.gd")
+const POI=Region.POI
+var region
 const PLACES = ["House","Motor Inn","Clinic","Market","Fire Station","Pharmacy","Apartments","Fuel Stop","Depot","Diner","Library","Cabin"]
 const NAMES = ["Rae","Silas","Frankie","June","Morgan","Alma","Gus","Ellis","Lin","Nell","Kit","Miles","Avery","Cal","Inez","Marcy","Jo","Quinn","Cole","Rosa","Noor","Ash","Mae","Isaac","Dev","Sam","Wren","Luz","Omar","Terry","Bo","Drew"]
 const JOBS = ["I ran the night desk at the inn. I still have the keys.","I fixed school buses. I miss the racket.","I taught fifth grade. We had a field trip planned.","I worked dispatch. Last call came from the bridge.","I baked bread at the market. Four in the morning, every day.","I drove the bookmobile. I know every back road here."]
@@ -31,18 +34,28 @@ var bins = {}
 func roll(x:int,y:int,s:int=0) -> int:
 	return hash(Vector3i(x+key,y,s)) & 0x7fffffff
 
-func start(number:int,scenario:int):
+func start(number:int,scenario:int,options={}):
+	region=Region.new(number,options)
 	key = number
 	initial = scenario
 	var home = Vector2(scenario*16,0)
 	p = spawn(home+Vector2(7.5,9.5),false)
 	spawn(home+Vector2(9.5,9.5),false)
-	for i in range(31):
-		var b = Vector2(i%6-2,i/6-2)
-		spawn(b*16+Vector2(5.5,5.5),false)
-	for i in range(100):
-		var pos = Vector2(roll(i,8)%96-32,16*(roll(i,9)%6-2)+14.5)
-		if pos.distance_to(p.pos)<11: pos.y += 32
+	var population=[]
+	for site in region.sites:
+		for x in range(-7,8):
+			for y in range(-7,8):
+				var cell=site+Vector2i(x,y)
+				var kind=place(cell)
+				if kind in POI.OUTDOORS and kind!="Rest stop": continue
+				for weight in POI.DENSITY.get(kind,2): population.append(cell)
+	for i in 31:
+		var cell=population[roll(i,7)%population.size()]
+		spawn(Vector2(cell*16)+Vector2(7.5,8.5),false)
+	for i in 100:
+		var cell=population[roll(i,8)%population.size()]
+		var pos=Vector2(cell*16)+Vector2(1+roll(i,9)%14,14.5)
+		if pos.distance_to(p.pos)<11: pos=Vector2(-5.5,14.5)
 		spawn(pos,true)
 	discover()
 
@@ -59,6 +72,7 @@ func block(v:Vector2) -> Vector2i:
 	return Vector2i((v/16).floor())
 
 func place(b:Vector2i) -> String:
+	if region: return region.place(b)
 	return PLACES[b.x if b.y==0 and b.x>=0 and b.x<3 else roll(b.x,b.y)%12]
 
 func lot(b:Vector2i):
@@ -70,6 +84,8 @@ func lot(b:Vector2i):
 			"Depot","Fire Station","Fuel Stop": stash.append_array(["Board","Nails","Scrap","Cord"])
 			"Market","Diner": stash.append_array(["Apple","Jerky","Rice"])
 			_: stash.append_array(["Cloth","Tape","Leather","Wire"])
+		var custom=POI.loot(place(b),r)
+		if custom!=null: stash=custom
 		lots[b]={stash=stash,open=false,brace=0}
 	return lots[b]
 
@@ -81,11 +97,32 @@ func discover():
 			lot(q)
 			if p.pos.distance_to(Vector2(q*16)+Vector2(8,8))<15: seen[q]=true
 
+func built(b):
+	return place(b) not in POI.OUTDOORS
+
 func inside(pos:Vector2):
+	var b=block(pos)
+	var kind=place(b)
+	if kind in POI.OUTDOORS: return false
+	if kind in POI.WALLS:
+		var box=POI.WALLS[kind]
+		var v=Vector2i(pos.floor())-b*16
+		return v.x>box[0] and v.x<box[2] and v.y>box[1] and v.y<11
 	return Rect2(4,4,8,7).has_point(pos-Vector2(block(pos)*16))
 
 func tile(pos:Vector2,read_only=false) -> int:
 	var v=Vector2i(pos.floor())-block(pos)*16
+	var kind=place(block(pos))
+	if kind in POI.OUTDOORS:
+		if kind in ["River","Bridge"] and v.x>=4 and v.x<12:
+			if kind=="River" or v.y<6 or v.y>=10: return 1
+		return 0
+	if kind in POI.WALLS:
+		var bounds=POI.WALLS[kind]
+		if v.x<bounds[0] or v.x>bounds[2] or v.y<bounds[1] or v.y>11: return 0
+		if v!=Vector2i(7,11):
+			if v.x in [bounds[0],bounds[2]] or v.y in [bounds[1],11] or POI.DIVIDERS[kind].has_point(v): return 1
+			return 3 if v==Vector2i(5,8) else 0
 	if v.x<3 or v.x>12 or v.y<3 or v.y>11: return 0
 	if v.y==11 and v.x==7:
 		if read_only and not lots.has(block(pos)): return 2
@@ -135,6 +172,7 @@ func act(a,id:String,item="",target=null) -> bool:
 	var b=block(a.pos)
 	var l=lot(b)
 	var local=a.pos-Vector2(b*16)
+	if id in ["door","brace","loot","store"] and not built(b): return false
 	if target!=null and (target==a or target.hp<=0 or target.pos.distance_to(a.pos)>2.6 or not clear(a.pos,target.pos)): return false
 	match id:
 		"door","brace":
@@ -323,6 +361,7 @@ func think(a):
 				var index=a.get("stop",a.id%5)
 				a.stop=(index+1)%5
 				a.goal=home+stops[index]
+				if not inside(a.goal) or tile(a.goal)!=0: a.goal=home+Vector2(7.5,8.5)
 				a.activity=labels[index]
 				a.until=tick+65+roll(a.id,tick)%26
 			return
@@ -513,7 +552,11 @@ func save(path:String) -> bool:
 			marker.close()
 	var f=FileAccess.open(path+".new",FileAccess.WRITE)
 	if not f: return false
-	var payload=var_to_bytes([1,dead,key,tick,initial,serial,actors,lots,seen,events,sounds])
+	var data=[1,dead,key,tick,initial,serial,actors,lots,seen,events,sounds]
+	if region:
+		data[0]=2
+		data.append(region.settings)
+	var payload=var_to_bytes(data)
 	var bytes=digest(payload)+payload
 	if bytes.size()>16000000: return false
 	f.store_buffer(bytes)
@@ -531,13 +574,15 @@ func load_game(path:String) -> bool:
 	var bytes=f.get_buffer(f.get_length())
 	if bytes.size()<33 or digest(bytes.slice(32))!=bytes.slice(0,32): return false
 	var data=bytes_to_var(bytes.slice(32))
-	if not data is Array or data.size()!=11 or data[0]!=1 or data[1]: return false
+	if not data is Array or data.size() not in [11,12] or data[0]!=data.size()-10 or data[1]: return false
 	if not data[6] is Array or data[6].is_empty() or data[6].size()>2000: return false
 	for i in data[6].size():
 		var a=data[6][i]
 		if not a is Dictionary or a.get("id")!=i or not a.get("pos") is Vector2 or not a.get("bag") is Array: return false
+	if data[0]==2 and not data[11] is Dictionary: return false
 	if data[6][0].get("hp",0)<=0: return false
 	key=data[2]
+	region=Region.new(key,data[11]) if data[0]==2 else null
 	tick=data[3]
 	initial=data[4]
 	serial=data[5]

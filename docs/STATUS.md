@@ -49,3 +49,7 @@ Released [v0.1.0-alpha.4](https://github.com/441loehex/outbreakhack-ultimate/rel
 ## Alpha 5 checkpoint
 
 Published v0.1.0-alpha.5 at 2bd96841a2efeaea0522763acdc4ed4019222481. Windows run 49915709401 passed the installed two-turn model test. Run 49916207782 verified the revised downloads. See DIALOGUE.md and TEST_REPORT.md. Next measure latency on the Intel laptop, test more varied memories and improve handling of mixed requests. Keep model output separate from simulation actions.
+
+## Regional map source checkpoint
+
+See REGION.md for the source build, parameters and limitations. Evidence is under evidence/region. The map change is separate from the Alpha 5 binaries. For further geographic calibration obtain a specific area and source coordinates. Verify broader population balance before a binary release. The seed 2023 endurance test had zero conversions during the first three simulated hours.

@@ -62,8 +62,8 @@ func hud_view(page):
 	if page!="play": return
 	var local=a.pos-Vector2(w.block(a.pos)*16)
 	var nearby=[]
-	if local.distance_to(Vector2(5.5,8.5))<=2: nearby.append("E   Search cache")
-	elif local.distance_to(Vector2(7.5,11.5))<=2:
+	if w.built(w.block(w.p.pos)) and local.distance_to(Vector2(5.5,8.5))<=2: nearby.append("E   Search cache")
+	elif w.built(w.block(w.p.pos)) and local.distance_to(Vector2(7.5,11.5))<=2:
 		var l=w.lots[w.block(a.pos)]
 		nearby.append("E   "+("Break brace" if l.brace else ("Close door" if l.open else "Open door")))
 	var speaker=null

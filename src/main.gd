@@ -262,7 +262,7 @@ func submit(s):
 
 func interact():
 	var local=w.p.pos-Vector2(w.block(w.p.pos)*16)
-	if local.distance_to(Vector2(5.5,8.5))<=2: page="cache"; selection=0
+	if w.built(w.block(w.p.pos)) and local.distance_to(Vector2(5.5,8.5))<=2: page="cache"; selection=0
 	elif not w.act(w.p,"door"): w.message="Stand near the cache or the amber door."
 	else: beep(170)
 
@@ -320,6 +320,9 @@ func _input(e):
 		if k==KEY_P: marker=not marker
 		if k==KEY_B: sound=not sound
 		if k in [KEY_L,KEY_V,KEY_P,KEY_B]: preferences(true)
+		return
+	if k==KEY_TAB and w.region and page in ["map","region"]:
+		page="map" if page=="region" else "region"
 		return
 	if page=="journal":
 		if k in [KEY_UP,KEY_DOWN]: journal_offset=clampi(journal_offset+(1 if k==KEY_UP else -1),0,maxi(0,w.events.size()-13))
@@ -401,7 +404,9 @@ func _draw():
 				var lines=["WASD   Move    I   Bag    T   Talk    E   Interact    C   Craft    M   Map    J   Log","SHIFT   Quiet walk     /     Wheel   Zoom     /     F11   Full screen","R   Rest indoors or cancel treatment     /     F   Call out","B   Brace closed door     /     E   Break brace or toggle door","Click   Strike nearest infected     /     Right click   Interact","Trade beans for water. Ask trusted people to follow you.","Treat bleeding in your bag. A bite cannot be cured.","V   Detail   "+["Low","Balanced","High"][quality]+"       B   Audio   "+("On" if sound else "Off"),
 				"L   Brightness   %d%%    P   Marker   %s    F2   Hide HUD"%[roundi(brightness*100),"On" if marker else "Off"],"F5   Save      /      Q   Save and quit"]
 				for i in lines.size(): label(270,184+42*i,lines[i],WHITE,18)
+			elif page=="region": draw_region()
 			elif page=="map":
+				if w.region: label(270,592,"TAB   Regional roads and settlements",MINT)
 				for b in w.seen:
 					var v=b-w.block(a.pos)
 					if absi(v.x)<=3 and absi(v.y)<=3: draw_map_point(v,b)
@@ -441,3 +446,29 @@ func preferences(write):
 		brightness=clampf(float(cfg.get_value("display","brightness",1)),.8,1.4)
 		marker=bool(cfg.get_value("display","marker",true))
 		sound=bool(cfg.get_value("display","sound",true))
+
+func draw_region():
+	var origin=Vector2(470,367)
+	var region=w.region
+	var colors={"Field":"af914d","Forest":"29574a","Meadow":"728350","River":"367ba4","Bridge":"367ba4","Cottage":"d7b984","Factory":"78828a","Depot":"78828a","Barn":"ad613d","Dirt road":"728350","Highway":"728350"}
+	for x in range(-16,42):
+		for y in range(-15,16):
+			var b=Vector2i(x,y)
+			var p=origin+Vector2(b)*13
+			box(p.x-6,p.y-6,13,13,colors.get(w.place(b),"b5aa92"))
+	for b in region.roads:
+		var p=origin+Vector2(b)*13
+		var road=region.roads[b]
+		for d in road.links:
+			draw_line(p,p+Vector2(d)*7,Color("ffcc70" if road.highway else "efdeb7"),4 if road.highway else 2)
+	for i in region.sites.size():
+		var p=origin+Vector2(region.sites[i])*13
+		draw_circle(p,6 if i<2 else 4,Color(INK))
+		if i<2:
+			panel(p.x-56,p.y-33,114,24)
+			label(p.x-50,p.y-16,["BRIAR FALLS","EAST FORK"][i],WHITE,14)
+	var here=origin+Vector2(w.block(w.p.pos))*13
+	if Rect2(260,166,754,403).has_point(here):
+		draw_circle(here,8,Color(WHITE))
+		draw_circle(here,5,Color(RED))
+	label(270,592,"TAB   Local map       •   Village       Red   You       Gold   Highway       Blue   River",MINT,15)

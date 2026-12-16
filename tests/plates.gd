@@ -3,7 +3,7 @@ extends SceneTree
 const Plates=preload("res://src/plates.gd")
 func _initialize():
 	var count=0
-	for key in Plates.ART:
+	for key in Plates.ART.keys()+preload("res://src/map/art.gd").ART.keys():
 		var path="res://assets/plates/"+key+".png"
 		var png=Image.new()
 		png.load_png_from_buffer(FileAccess.get_file_as_bytes(path))

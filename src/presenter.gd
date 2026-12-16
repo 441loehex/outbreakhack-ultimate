@@ -1,5 +1,6 @@
 extends Node2D
 
+const Corridor=preload("res://src/map/art.gd")
 const Plates=preload("res://src/plates.gd")
 # Legacy proof used only by tests/visual.gd.
 const ATLAS=preload("res://assets/visual/ink.png")
@@ -22,7 +23,7 @@ func _ready():
 	texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
 	material=ShaderMaterial.new()
 	material.shader=SHADER
-	for key in Plates.ART:
+	for key in Plates.ART.keys()+Corridor.ART.keys():
 		textures[key]=load("res://assets/plates/"+key+".png")
 
 var pixels=1.
@@ -65,7 +66,7 @@ func update_scene(w,a,z,q,brightness):
 
 func paint(key,pos,offset,tint=Color.WHITE):
 	var texture=textures[key]
-	var crop=Plates.ART[key]
+	var crop=Plates.ART[key] if key in Plates.ART else Corridor.ART[key]
 	var point=screen(pos)+(Vector2(crop[0],crop[1])-offset)*scale_factor
 	var rect=Rect2(snap_pixel(point),texture.get_size()*scale_factor)
 	if not rect.intersects(Rect2(0,0,1280,720)): return
@@ -116,6 +117,54 @@ func figure(a,position_on_map):
 		draw_texture(textures[kit],Vector2(crop[0]-24,crop[1]-48))
 		draw_set_transform(Vector2.ZERO)
 
+func segment(a,b,color,width):
+	draw_line(snap_pixel(screen(a)),snap_pixel(screen(b)),Color(color),width*scale_factor)
+
+func fence(pos,length):
+	for i in length:
+		var foot=pos+Vector2(i,0)
+		var top=screen(foot)-Vector2(0,44)*scale_factor
+		draw_line(screen(foot),top,Color("483926"),6*scale_factor)
+		if i>0:
+			for h in [7,26]:
+				var end=top+Vector2(0,h)*scale_factor
+				draw_line(end-project(Vector2.RIGHT)*scale_factor,end,Color("c49c64"),5*scale_factor)
+
+func landscape_block(objects,q,pos,name,r):
+	var ground=name if name in ["Field","Forest","Square","Meadow"] else ("River" if name in ["Bridge","River"] else "Meadow")
+	paint(ground,pos,Vector2(648,6))
+	var road=world.region.roads.get(q)
+	if road and name=="Cottage":
+		# Route the lane along the lot perimeter, leaving the house footprint clear.
+		var corners=[Vector2(1,1),Vector2(15,1),Vector2(15,15),Vector2(1,15)]
+		for i in 4: segment(pos+corners[i],pos+corners[(i+1)%4],"b18e5c",87)
+		for d in road.links:
+			segment(pos+Vector2(8,8)+Vector2(d)*7,pos+Vector2(8,8)+Vector2(d)*8,"b18e5c",87)
+	elif road and name!="Square":
+		var center=pos+Vector2(8,8)
+		for d in road.links:
+			var end=center+Vector2(d)*8
+			var width=182 if road.highway or name=="Bridge" else 89
+			segment(center,end,"5c513f",width+10)
+			segment(center,end,"424b4d" if road.highway or name=="Bridge" else "b18e5c",width)
+			if road.highway:
+				for i in [1,4,7]: segment(center+Vector2(d)*i,center+Vector2(d)*(i+.8),"e7c675",4)
+		if name=="Bridge":
+			for y in [6,10]: fence(pos+Vector2(3,y),11)
+	if name=="Field" or name=="Barn": fence(pos+Vector2(1,13),13)
+	if name in ["Forest","Meadow","Rest stop"]:
+		var rng=RandomNumberGenerator.new()
+		rng.seed=r
+		var count=22 if name=="Forest" else (7 if name=="Rest stop" else r%4)
+		for i in count:
+			var point=pos+Vector2(rng.randf_range(1,15),rng.randf_range(1,5 if road else 15))
+			objects.append([project(point).y,"tree"+str(rng.randi()%4),point,Vector2(210,405),Color.WHITE])
+	if name=="Rest stop" or (name=="Highway" and q.x==10):
+		for i in 3:
+			var point=pos+Vector2(3+i*4,11+(i%2)*2)
+			objects.append([project(point).y,"car"+str(i),point,Vector2(183,189),Color.WHITE])
+		fence(pos+Vector2(1,5),6)
+
 func _draw():
 	if not world: return
 	var w=world
@@ -129,7 +178,15 @@ func _draw():
 			var center=screen(pos+Vector2(8,8))
 			if center.x< -780*scale_factor or center.x>1280+780*scale_factor or center.y< -510*scale_factor or center.y>720+770*scale_factor: continue
 			var r=w.roll(q.x,q.y)
-			paint("lot"+str(r%2),pos,Vector2(648,6))
+			var name=w.place(q)
+			var special=name in w.POI.WALLS
+			if not w.built(q) or name in ["Barn","Cottage"]:
+				landscape_block(objects,q,pos,name,r)
+				if not w.built(q): continue
+			else:
+				paint("lot"+str(r%2),pos,Vector2(648,6))
+			if name in ["Clinic","Pharmacy"]:
+				fence(pos+Vector2(9,13),5)
 			var cut=q==w.block(w.p.pos) and (indoor or (w.p.pos-Vector2(q*16)).floor()==Vector2(7,11))
 			var kind=w.PLACES.find(w.place(q))
 			var l=w.lots.get(q,{"open":false,"brace":0,"stash":[]})
@@ -138,11 +195,12 @@ func _draw():
 			var local=camera-pos
 			var ahead=local.x<3 or local.y<3
 			var edge=project(local-local.clamp(Vector2(3,3),Vector2(13,12)))
-			if ahead and edge.y<0 and edge.length()<235:
+			if not special and ahead and edge.y<0 and edge.length()<235:
 				objects.append([depth,"section0",pos,Vector2(408,324),Color.WHITE])
 			else:
-				objects.append([depth-300 if cut else depth,key,pos,Vector2(408,324),Color.WHITE])
-				if not cut:
+				if special: key=name+("Inside" if cut else "Outside")
+				objects.append([depth-300 if cut else depth,key,pos,Vector2(480,450) if special else Vector2(408,324),Color.WHITE])
+				if not cut and not special:
 					objects.append([depth+3,"porch"+str(kind),pos,Vector2(408,324),Color.WHITE])
 					objects.append([depth+4,"roof"+str(kind),pos,Vector2(408,324),Color.WHITE])
 				if cut:
@@ -150,6 +208,7 @@ func _draw():
 				var door=pos+Vector2(7.5,11.55 if cut else 12.21)
 				objects.append([depth-260 if cut else depth+1,"door"+str(int(l.open)),door,Vector2(96,171),Color.WHITE])
 				if l.brace: objects.append([depth-259 if cut else depth+2,"door2",door,Vector2(96,171),Color.WHITE])
+			if special: continue
 			for t in [Vector2(2.55,9.3),Vector2(13.45,5.1),Vector2(12.96,12.88)]:
 				var point=pos+t
 				objects.append([project(point).y,"tree"+str((r+int(t.x))%4),point,Vector2(210,405),Color.WHITE])

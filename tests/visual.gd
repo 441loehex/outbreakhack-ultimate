@@ -34,12 +34,15 @@ func run():
 		for i in range(-500,501):
 			var p=Vector2(i*8.18,-i*7.31)
 			check(view.inverse((view.screen(p)-view.center_point)/zoom).distance_to(p)<.002,"round trip")
+	var generated=w.region
+	w.region=null # Schema 1 always had a building in every block.
 	for x in range(-10,10):
 		var block=Vector2(x*16,0)
 		check(view.project(block+Vector2(16,0))==view.project(block)+Vector2(832,416),"seam")
 		check(w.tile(block+Vector2(5,8))==3,"cache")
 		check(w.tile(block+Vector2(7,11),true)==2,"door")
 		check(w.tile(block+Vector2(4,11))==1,"wall")
+	w.region=generated
 	var hidden=w.spawn(Vector2(7.5,12.5),true)
 	var before=snapshot(w)
 	var resource_count=view.textures.size()
